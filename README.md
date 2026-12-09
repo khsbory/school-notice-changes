@@ -19,7 +19,7 @@
 
 ## 평가 결과 · Evaluation results
 
-감독이 독립 봉인 세트를 각 버전에서 한 번 평가한 결과입니다. 서로 다른 세트와 기준이므로 하나의 개선률로 읽으면 안 됩니다. / One supervisor-run evaluation per independently sealed set. The sets and metrics differ; these are not one trend line.
+감독이 독립 봉인 세트를 각 버전에서 한 번 평가한 결과입니다. **각 평가는 당시 커밋 기준**이며 서로 다른 세트와 기준을 하나의 개선률로 읽으면 안 됩니다. v3·v4는 개발에 참여하지 않은 LLM 위원 Grok·Kimi·Gemini(Neon)가 합성 공지와 정답 주석을 작성했습니다. / Each official evaluation used its own pinned commit and independently sealed set. These are not one trend line. Grok, Kimi, and Gemini (Neon), LLM reviewers not involved in implementation, authored the synthetic v3 and v4 notices and annotations.
 
 | 봉인 평가 / Sealed evaluation | 결과 / Reported result | 판정 / Outcome |
 | --- | --- | --- |
@@ -28,7 +28,9 @@
 | v3 (`9d35564`, 36쌍 / pairs, 432 selections) | 중요 변경 누락 / critical misses **0/233**; 관련 문장 재현 / recall **569/569 (100%)**; 무관 제거 / irrelevant removal **210/703 (29.9%)** (기준 / target **90%**) | 안전 2항목 통과, 전체 불합격 / Two safety gates passed; overall failed |
 | v4 (`21b7b44`, 12쌍 / pairs, 144 selections, 한 문단 / single paragraph) | **G1** 중요 변경 누락 / critical misses **0/25** (기준 / target 0); **G2** 기본 순서 재현 / default recall **156/156 (100%)** (target 100%); **G3** 기본 순서 무관 문장 / irrelevant sentences in default **선택당 1.90개 / 1.90 per selection** (target ≤0.5; **93** wording edits); **G4** 첫 카드 관련 비율 / relevant first card **55/68 (80.9%)** (target ≥90%) | G1·G2 통과, G3·G4 미달, 전체 불합격 / G1 and G2 passed; G3 and G4 failed; overall failed |
 
-**한계:** v3·v4의 안전 지표는 통과했지만 다른 공지에서도 빠짐이 없다는 뜻은 아닙니다. 대상이 애매하면 접지 않아 다른 학년 문장이 섞일 수 있습니다. v3 사후 집계는 비교당 수정 공지 6.75문장, 전체 변경 3.03문장, 표시 1.95카드, 관련 변경 1.32개였습니다. 단위가 다른 보조 수치이며 실제 청취 시간 절약을 측정한 것은 아닙니다. 헤드리스 Chromium과 axe 검사는 했지만 실제 VoiceOver 청취 검증은 아직 하지 않았습니다. 봉인 공지·정답·원본 로그는 이 브랜치에 포함하지 않습니다.
+**사후 참고 — 공식 점수와 별개:** v3 자료를 현재 엔진 `21b7b44`로 다시 돌리면, 예전 필터 결과로는 누락 0/233·재현 569/569·제거 210/703(29.9%), 현재 앱의 기본 목록(1·2단)으로는 누락 0/233·재현 569/569·제거 104/703(14.8%)입니다. 두 결과 모두 이미 소진된 v3 자료에 대한 재실행이며 공식 v3·v4 점수를 바꾸지 않습니다.
+
+**한계:** v3·v4의 안전 지표는 통과했지만 다른 공지에서도 빠짐이 없다는 뜻은 아닙니다. 대상이 애매하면 접지 않아 다른 학년 문장이 섞일 수 있습니다. v3 사후 집계는 비교당 수정 공지 6.75문장, 전체 변경 3.03문장, 표시 1.95카드, 관련 변경 1.32개였습니다. 단위가 다른 보조 수치이며 실제 청취 시간 절약을 측정한 것은 아닙니다. 헤드리스 Chromium과 axe 검사는 했지만 실제 VoiceOver 청취 검증은 아직 하지 않았습니다. 공개 자료는 개발용 합성 공지와 이미 소진된 v3·v4로 한정하며, 원본 작업 로그는 포함하지 않습니다.
 
 ## 로컬 실행 · Run locally
 
@@ -36,11 +38,13 @@ Node.js 22 이상 / Node.js 22 or later. No npm packages need to be installed.
 
 ```sh
 npm test
+npm run eval:dev
+npm run eval:sealed
 npm run build
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-[로컬 앱 열기 / Open the local app](http://127.0.0.1:8000/). `dist/`의 5개 파일만 정적 호스팅에 배포합니다. / Publish only the five files in `dist/`. 공개 브랜치의 테스트는 자체 포함 검증만 실행합니다. / Tests here are the self-contained public subset. [개발 증거 / Development evidence](agent-logs/development-evidence.md) · [MIT License](LICENSE)
+[로컬 앱 열기 / Open the local app](http://127.0.0.1:8000/). `npm test`는 저장소 안의 자료만 사용하는 Node 테스트 295개를 실행합니다. `eval:dev`는 [N01–N12와 정답](fixtures/README.md), [별도 개발용 16쌍과 주석](evaluator/dev-phase3.json)을 사용합니다. `eval:sealed`는 입력과 엔진의 SHA-256을 확인하고, 한 문단 입력에서 [공식 v3 결과](evaluation/sealed/v3/RESULT_9d35564.md)와 [공식 v4 결과](evaluation/sealed/v4/RESULT_21b7b44.md)의 핵심 점수를 재현합니다. 개발 자료와 채점 자료는 앱에 포함하지 않고 `dist/`의 5개 파일만 배포합니다. / Only the five `dist/` files are hosted. [개발 증거 / Development evidence](agent-logs/development-evidence.md) · [MIT License](LICENSE)
 
 ## English
 
@@ -50,4 +54,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 **Design and privacy.** Deterministic sentence alignment and bounded Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
 
-**Limits.** See the shared evaluation table above. The safety metrics passed on both v3 and v4, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc averages per comparison were 6.75 sentences in the full revision, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes. They use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver listening has not yet been verified. Sealed inputs, answer keys, and raw logs are not published.
+**Reproduction and limits.** `npm test` runs all 295 Node tests with repository-local files. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations; `npm run eval:sealed` checks file digests and replays the v3 and v4 supervisor scoring rules at their respective engine revisions. A separate post-hoc v3 replay using the current engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the current default tiers it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver listening has not yet been verified. Only the synthetic development data and consumed v3/v4 evaluation material are included; private logs are excluded.

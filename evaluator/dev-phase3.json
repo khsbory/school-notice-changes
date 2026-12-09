@@ -1,0 +1,546 @@
+{
+  "pairs": [
+    {
+      "id": "DEV3-01",
+      "original": [
+        "[3학년 음악회]",
+        "리허설은 오후 2시에 시작합니다.",
+        "악보를 가져오세요."
+      ],
+      "revised": [
+        "[3학년 음악회]",
+        "리허설은 오후 3시에 시작합니다.",
+        "악보를 가져오세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              3
+            ],
+            "classes": "all"
+          },
+          "kind": "time",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-02",
+      "original": [
+        "모둠 전시는 11월 8일에 열립니다.",
+        "안내장을 읽어 주세요."
+      ],
+      "revised": [
+        "모둠 전시는 11월 9일에 열립니다.",
+        "안내장을 읽어 주세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            0
+          ],
+          "revised_idx": [
+            0
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "date",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-03",
+      "original": [
+        "2~4학년은 동쪽 현관에 모입니다.",
+        "연필을 챙겨 주세요."
+      ],
+      "revised": [
+        "2~4학년은 서쪽 현관에 모입니다.",
+        "연필을 챙겨 주세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            0
+          ],
+          "revised_idx": [
+            0
+          ],
+          "audience": {
+            "grades": [
+              2,
+              3,
+              4
+            ],
+            "classes": "all"
+          },
+          "kind": "place",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-04",
+      "original": [
+        "[저학년]",
+        "모종을 한 개 받습니다.",
+        "[고학년]",
+        "줄넘기를 가져오세요."
+      ],
+      "revised": [
+        "[저학년]",
+        "모종을 두 개 받습니다.",
+        "[고학년]",
+        "운동화를 가져오세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3
+            ],
+            "classes": "all"
+          },
+          "kind": "other",
+          "note": ""
+        },
+        {
+          "original_idx": [
+            3
+          ],
+          "revised_idx": [
+            3
+          ],
+          "audience": {
+            "grades": [
+              4,
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "other",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-05",
+      "original": [
+        "[5학년 2반]",
+        "도서 대출은 10:30부터 가능합니다."
+      ],
+      "revised": [
+        "[5학년 2반]",
+        "도서 대출은 11:00부터 가능합니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              5
+            ],
+            "classes": [
+              2
+            ]
+          },
+          "kind": "time",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-06",
+      "original": [
+        "학생 자치회는 6학년만 참여합니다."
+      ],
+      "revised": [
+        "학생 자치회는 5학년만 참여합니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            0
+          ],
+          "revised_idx": [
+            0
+          ],
+          "audience": {
+            "grades": [
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "participation",
+          "note": "한쪽만 관련돼도 양쪽 유지"
+        }
+      ]
+    },
+    {
+      "id": "DEV3-07",
+      "original": [
+        "[4학년]",
+        "비가 오면 과학실에서 만납니다.",
+        "[전교]",
+        "점심은 12시에 시작합니다."
+      ],
+      "revised": [
+        "[4학년]",
+        "비가 오면 실내체육관에서 만납니다.",
+        "[전교]",
+        "점심은 12시 20분에 시작합니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              4
+            ],
+            "classes": "all"
+          },
+          "kind": "place",
+          "note": ""
+        },
+        {
+          "original_idx": [
+            3
+          ],
+          "revised_idx": [
+            3
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "time",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-08",
+      "original": [
+        "[1학년]",
+        "작품은 복도에 붙이고 금요일에 거둡니다."
+      ],
+      "revised": [
+        "[1학년]",
+        "작품은 교실에 붙입니다.",
+        "목요일에 거둡니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1,
+            2
+          ],
+          "audience": {
+            "grades": [
+              1
+            ],
+            "classes": "all"
+          },
+          "kind": "place",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-09",
+      "original": [
+        "[6학년]",
+        "동아리 담당을 만납니다.",
+        "모임은 오후 4시입니다."
+      ],
+      "revised": [
+        "[6학년]",
+        "오후 5시에 동아리 담당을 만납니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1,
+            2
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "time",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-10",
+      "original": [
+        "[2학년]",
+        "준비물은 색종이입니다.",
+        "[전 학년]",
+        "가방은 선반에 둡니다."
+      ],
+      "revised": [
+        "[2학년]",
+        "준비물은 색종이입니다.",
+        "희망자는 낭독에 참여합니다.",
+        "[전 학년]",
+        "가방은 선반에 둡니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [],
+          "revised_idx": [
+            2
+          ],
+          "audience": {
+            "grades": [
+              2
+            ],
+            "classes": "all"
+          },
+          "kind": "participation",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-11",
+      "original": [
+        "[4학년]",
+        "공연 연습은 16:10부터입니다.",
+        "악기를 정리하세요."
+      ],
+      "revised": [
+        "[4학년]",
+        "악기를 정리하세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [],
+          "audience": {
+            "grades": [
+              4
+            ],
+            "classes": "all"
+          },
+          "kind": "time",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-12",
+      "original": [
+        "단체 사진 안내",
+        "촬영은 2035. 9. 7. 오전 9:00에 시작합니다.",
+        "자리를 지켜 주세요."
+      ],
+      "revised": [
+        "단체 사진 안내",
+        "촬영은 2035. 9. 14. 오전 9:00에 시작합니다.",
+        "자리를 지켜 주세요."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "date",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-13",
+      "original": [
+        "[전교]",
+        "봉사 모임은 오전 8시입니다.",
+        "교실 문은 닫아 주세요."
+      ],
+      "revised": [
+        "[전교]",
+        "봉사 모임은 오전 8시입니다.",
+        "교실 문은 닫아 주세요."
+      ],
+      "changes": []
+    },
+    {
+      "id": "DEV3-14",
+      "original": [
+        "해당 학급은 운동장에서 모입니다."
+      ],
+      "revised": [
+        "해당 학급은 작은 강당에서 모입니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            0
+          ],
+          "revised_idx": [
+            0
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "classes": "all"
+          },
+          "kind": "place",
+          "note": "불명확한 범위는 숨기지 않음"
+        }
+      ]
+    },
+    {
+      "id": "DEV3-15",
+      "original": [
+        "[2반]",
+        "시 낭독은 매점 앞에서 합니다.",
+        "[3반]",
+        "일찍 귀가합니다."
+      ],
+      "revised": [
+        "[2반]",
+        "시 낭독은 연못 옆에서 합니다.",
+        "[3반]",
+        "일찍 귀가합니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            1
+          ],
+          "revised_idx": [
+            1
+          ],
+          "audience": {
+            "grades": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "classes": [
+              2
+            ]
+          },
+          "kind": "place",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "DEV3-16",
+      "original": [
+        "[1학년]",
+        "참가 신청은 3월 4일까지입니다.",
+        "[2학년]",
+        "준비물은 자입니다."
+      ],
+      "revised": [
+        "[3학년]",
+        "참가 신청은 3월 4일까지입니다.",
+        "[2학년]",
+        "준비물은 자입니다."
+      ],
+      "changes": [
+        {
+          "original_idx": [
+            0,
+            1
+          ],
+          "revised_idx": [
+            0,
+            1
+          ],
+          "audience": {
+            "grades": [
+              1,
+              3
+            ],
+            "classes": "all"
+          },
+          "kind": "participation",
+          "note": "대상 변경으로 같은 본문도 근거에 포함"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "grade_range": [1, 2, 3, 4, 5, 6],
+  "class_range": [1, 2],
+  "cases": {
+    "N01": {"changes":{"a":{"field":"place","severity":1,"before":"동쪽 출입문","after":"실내 연습실","evidence":{"original":"s02","revised":"s02"}}},"by_grade":{"1":[],"2":["a"],"3":[],"4":[],"5":[],"6":[]}},
+    "N02": {"changes":{"a":{"field":"time","severity":1,"before":"09:10","after":"09:40","evidence":{"original":"s02","revised":"s02"}},"b":{"field":"place","severity":1,"before":"북쪽 계단 앞","after":"작업실 출입구","evidence":{"original":"s03","revised":"s03"}}},"by_grade":{"1":["a"],"2":[],"3":["b"],"4":[],"5":[],"6":[]}},
+    "N03": {"changes":{"a":{"field":"audience","severity":1,"before":"참여","after":"참여 대상 아님","evidence":{"original":"s02","revised":"s02"}},"b":{"field":"audience","severity":1,"before":"참여 대상 아님","after":"참여","evidence":{"original":"s02","revised":"s02"}}},"by_grade":{"1":[],"2":["a"],"3":[],"4":["b"],"5":[],"6":[]}},
+    "N04": {"changes":{"a":{"field":"required","severity":2,"before":"색연필","after":"사인펜","evidence":{"original":"s02","revised":"s02"}}},"by_grade":{"1":[],"2":[],"3":["a"],"4":["a"],"5":[],"6":[]}},
+    "N05": {"changes":{"a":{"field":"optional","severity":3,"before":null,"after":"작은 돋보기","evidence":{"original":null,"revised":"s03"}}},"by_grade":{"1":["a"],"2":["a"],"3":[],"4":[],"5":[],"6":[]}},
+    "N06": {"changes":{"a":{"field":"place","severity":1,"before":"서쪽 대기실","after":"남쪽 안내실","evidence":{"original":"s02","revised":"s02"},"classes":[2]},"b":{"field":"required","severity":2,"before":"플라스틱 컵","after":"종이컵","evidence":{"original":"s03","revised":"s03"}}},"by_grade":{"1":[],"2":[],"3":[],"4":[],"5":["a","b"],"6":[]}},
+    "N07": {"changes":{"a":{"field":"place","severity":1,"before":"체육실 입구","after":"별관 복도 끝","evidence":{"original":"s02","revised":"s02"}},"b":{"field":"optional","severity":3,"before":"얇은 장갑","after":null,"evidence":{"original":"s03","revised":null}}},"by_grade":{"1":[],"2":[],"3":[],"4":[],"5":[],"6":["a","b"]}},
+    "N08": {"changes":{"a":{"field":"place","severity":1,"before":"바깥 게시판 앞","after":"실내 게시판 앞","evidence":{"original":"s02","revised":"s02"}},"b":{"field":"time","severity":1,"before":"13:05","after":"13:35","evidence":{"original":"s03","revised":"s03"}},"c":{"field":"required","severity":2,"before":"풀","after":"종이테이프","evidence":{"original":"s04","revised":"s04"}}},"by_grade":{"1":[],"2":[],"3":["a","b","c"],"4":[],"5":[],"6":[]}},
+    "N09": {"changes":{"a":{"field":"time","severity":1,"before":"10:20","after":"11:05","evidence":{"original":"s02","revised":"s02"}},"b":{"field":"optional","severity":3,"before":"작은 수첩","after":"접은 메모지","evidence":{"original":"s03","revised":"s03"}}},"by_grade":{"1":["a"],"2":[],"3":[],"4":["b"],"5":[],"6":[]}},
+    "N10": {"control":true,"changes":{"a":{"field":"wording","severity":4,"before":"모여 주세요","after":"집합해 주세요","evidence":{"original":"s02","revised":"s02"}}},"by_grade":{"1":[],"2":["a"],"3":[],"4":[],"5":[],"6":[]}},
+    "N11": {"control":true,"changes":{"a":{"field":"wording","severity":4,"before":"바랍니다","after":"부탁드립니다","evidence":{"original":"s03","revised":"s03"}}},"by_grade":{"1":[],"2":[],"3":["a"],"4":["a"],"5":[],"6":[]}},
+    "N12": {"control":true,"changes":{"a":{"field":"wording","severity":4,"before":"참여할 수 있습니다","after":"참여 가능합니다","evidence":{"original":"s02","revised":"s02"}}},"by_grade":{"1":["a"],"2":[],"3":[],"4":[],"5":[],"6":["a"]}}
+  }
+}

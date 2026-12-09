@@ -1,0 +1,10 @@
+/src/changed-sentences.js text eol=lf
+/evaluator/dev-phase3.json text eol=lf
+/evaluator/dev-phase3.sha256 text eol=lf
+/fixtures/*.json -text
+/fixtures/*.sha256 -text
+/evaluation/sealed/*/*.json -text
+/evaluation/sealed/*/*.sha256 -text
+/evaluation/sealed/*/brief.md -text
+/evaluation/sealed/*/RESULT_*.md -text
+/evaluation/sealed/v3/engine-9d35564.js text eol=lf

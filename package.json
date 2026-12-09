@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test"
+    "test": "node --test",
+    "eval:dev": "node evaluator/cli.js --dev",
+    "eval:json": "node evaluator/cli.js --json",
+    "eval:reading-order:json": "node evaluator/cli.js --reading-order-json",
+    "eval:sealed": "node evaluation/sealed/run.mjs"
   }
 }
