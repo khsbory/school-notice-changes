@@ -11,7 +11,7 @@
 1. 원래 공지와 수정 공지를 평문으로 각각 붙여 넣습니다. 앱에 있는 합성 예제로도 시험할 수 있습니다.
 2. 아이의 학년과 반을 고르고 **두 판 비교**를 누릅니다.
 3. 결과 제목과 건수를 확인합니다. **우리 아이 학년·반 변경**, **전교 공통 및 기타 변경** 순서입니다. 각 목록에서 각각 선택한 학년·반만 명시된 카드와 전교가 명시된 카드가 먼저 나오고, 같은 조건의 카드는 원문 순서를 유지합니다. 대상이 불명확하면 **대상이 적혀 있지 않음**으로 표시합니다.
-4. **다른 학년 변경 N개, 펼치기**는 Enter나 Space로 엽니다. 접힌 카드를 삭제하지 않습니다. **원문/수정본 근거 문장**으로 간 뒤 Tab을 눌러 **변경 카드로 돌아가기**를 선택하면 출발한 카드로 돌아옵니다. 다른 학년의 원래·수정 근거 영역은 별도 이름으로 구분됩니다.
+4. **다른 학년 변경 N개**는 Enter나 Space로 펼치거나 접습니다. 이름은 그대로이고, 펼침·접힘 상태는 브라우저가 전달합니다. 접힌 카드를 삭제하지 않습니다. **원문/수정본 근거 문장**으로 간 뒤 Tab을 눌러 **변경 카드로 돌아가기**를 선택하면 출발한 카드로 돌아옵니다. 다른 학년의 원래·수정 근거 영역은 별도 이름으로 구분됩니다.
 
 ## 기술과 개인정보
 
@@ -58,7 +58,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 **Problem.** When a school revises a notice, a screen-reader user may have to reread both copies to find a changed time, location, or eligibility rule. This app places changed sentences side by side and prioritizes changes that name the selected grade or class. It does not decide what a family should do or replace the official notice.
 
-**Use and accessibility.** Paste the original and revised Korean notices as plain text, select the grade and class, and choose **두 판 비교** (compare both versions). Results have headings and counts. Changes explicitly for the selected grade/class come first; clearly schoolwide changes precede unspecified or ambiguous ones in the second group. Ties retain source order. Explicitly other-grade changes remain available through a native disclosure; open it with Enter or Space. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
+**Use and accessibility.** Paste the original and revised Korean notices as plain text, select the grade and class, and choose **두 판 비교** (compare both versions). Results have headings and counts. Changes explicitly for the selected grade/class come first; clearly schoolwide changes precede unspecified or ambiguous ones in the second group. Ties retain source order. Toggle **다른 학년 변경 N개** (N changes for other grades) with Enter or Space. Its name stays the same; the browser exposes the expanded or collapsed state. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
 
 **Design and privacy.** Deterministic sentence alignment and bounded Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
 

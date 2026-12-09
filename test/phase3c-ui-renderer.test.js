@@ -105,7 +105,7 @@ test('submit renders every tier in order with distinct audience provenance and e
   assert.equal(next.children[0].textContent, '전교 공통 및 기타 변경 2개');
   assert.equal(other.tag, 'details');
   assert.equal(other.children[0].tag, 'summary');
-  assert.equal(other.children[0].textContent, '다른 학년 변경 1개, 펼치기');
+  assert.equal(other.children[0].textContent, '다른 학년 변경 1개');
   assert.ok(!other.open && !other.hasAttribute('open'));
   assert.ok(!other.hasAttribute('aria-hidden') && !other.hidden);
   const cards = [first, next, other].flatMap((group) => descendants(group, 'li'));

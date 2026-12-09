@@ -316,13 +316,11 @@ function addOtherGrades(cards, offset) {
   details.className = 'change-group';
   const summary = element('summary');
   const label = '다른 학년 변경 ' + cards.length + '개';
-  const title = element('h3', label + ', 펼치기');
-  summary.append(title);
+  summary.append(element('h3', label));
   details.append(summary);
   addCardList(details, cards, offset, targets);
   addSources(details, targets, true);
   details.addEventListener('toggle', () => {
-    title.textContent = label + (details.open ? ', 접기' : ', 펼치기');
     if (!details.open && evidenceReturn && details.contains(evidenceReturn.link)) {
       const active = document.activeElement;
       // If closing hid the evidence or return button, resume on the summary.

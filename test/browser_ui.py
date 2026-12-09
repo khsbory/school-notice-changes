@@ -633,7 +633,7 @@ class BrowserUI(unittest.TestCase):
         self.assertNotIn("5학년은 🧤 장갑을", body.aria_snapshot())
         expect(body.get_by_role("heading", name="바뀐 문장 묶음 4", exact=True)).to_have_count(0)
         session = self.context.new_cdp_session(self.page)
-        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개, 펼치기", False)
+        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개", False)
         self.axe_snapshot("tier 3 collapsed")
 
         last_default_link = cards.nth(2).get_by_role("link").last
@@ -644,7 +644,7 @@ class BrowserUI(unittest.TestCase):
         expect(other_card).to_be_visible()
         self.assertIn("5학년은 🧤 장갑을", body.aria_snapshot())
         expect(body.get_by_role("heading", name="바뀐 문장 묶음 4", exact=True)).to_be_visible()
-        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개, 접기", True)
+        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개", True)
         for name in ["원문", "수정본"]:
             expect(body.get_by_role("region", name=name, exact=True)).to_have_count(1)
         for name in ["다른 학년 원래 공지", "다른 학년 수정 공지"]:
@@ -656,7 +656,7 @@ class BrowserUI(unittest.TestCase):
         self.page.keyboard.press("Enter")
         expect(other_card).to_be_hidden()
         self.focused_and_visible(summary)
-        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개, 펼치기", False)
+        self.assert_disclosure_ax(session, summary, "다른 학년 변경 1개", False)
         self.page.keyboard.press("Enter")
         expect(other_card).to_be_visible()
 
@@ -699,7 +699,7 @@ class BrowserUI(unittest.TestCase):
         expect(results.get_by_text("바뀐 문장을 찾지 못했습니다.", exact=True)).to_have_count(0)
         section = results.locator("details")
         summary = section.locator("summary")
-        expect(summary).to_have_accessible_name("다른 학년 변경 1개, 펼치기")
+        expect(summary).to_have_accessible_name("다른 학년 변경 1개")
         expect(section.locator("li")).to_be_hidden()
         self.page.keyboard.press("Tab")
         expect(self.page.get_by_role("link", name="입력으로 돌아가기")).to_be_focused()
@@ -720,7 +720,7 @@ class BrowserUI(unittest.TestCase):
         expect(self.page.get_by_role("status")).to_have_text("다시 비교해 주세요")
         self.submit()
         self.focused_and_visible(self.result())
-        expect(summary).to_have_accessible_name("다른 학년 변경 1개, 펼치기")
+        expect(summary).to_have_accessible_name("다른 학년 변경 1개")
         expect(section.locator("li")).to_be_hidden()
         summary.press("Space")
         expect(section.locator("li")).to_be_visible()
