@@ -1,6 +1,6 @@
 // Supervisor v3 scoring rules; the default engine is the archived 9d35564 module.
 import { compareChangedSentences as frozen } from './engine-9d35564.js';
-import { compareChangedSentences as currentLegacy, compareReadingOrder as currentOrder } from '../../../src/changed-sentences.js';
+import { compareChangedSentences as currentLegacy, compareReadingOrder as currentOrder } from '../v4/engine-21b7b44.js';
 const mode = process.argv[2] ?? 'historical';
 if (!['historical', 'posthoc-legacy', 'posthoc-default'].includes(mode)) throw new Error('Unrecognized v3 replay mode');
 const f = mode === 'historical' ? frozen : mode === 'posthoc-legacy' ? currentLegacy

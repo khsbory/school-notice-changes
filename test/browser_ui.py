@@ -230,10 +230,12 @@ class BrowserUI(unittest.TestCase):
             if index == 1:
                 self.axe_snapshot("evidence return focused")
             self.page.keyboard.press("Space")
-            self.focused_and_visible(card.get_by_role("heading", level=4))
-            self.page.keyboard.press("Tab")
-            expect(card.get_by_role("link", name="원문 근거 문장 1", exact=True)).to_be_focused()
+            self.focused_and_visible(link)
+            self.assertTrue(link.evaluate("(link) => document.activeElement === link"))
             expect(button).to_have_count(0)
+            self.page.keyboard.press("Shift+Tab")
+            self.page.keyboard.press("Shift+Tab")
+            expect(card.get_by_role("link", name="원문 근거 문장 1", exact=True)).to_be_focused()
         self.assertEqual(self.page.url.rstrip("/"), self.url)
 
     def test_04_submit_errors_descriptions_and_cleanup(self):
@@ -529,6 +531,7 @@ class BrowserUI(unittest.TestCase):
         self.submit()
         self.focused_and_visible(self.result(2))
         card = self.page.locator("#result-body > div.change-group li")
+        expect(self.page.get_by_role("heading", name="우리 아이 학년·반 변경 1개", exact=True)).to_be_visible()
         expect(card.get_by_text("체육관에서 사진을 찍습니다.", exact=True)).to_be_visible()
         other_card = self.page.locator("details.change-group li")
         other_sentence = other_card.get_by_text("3학년은 교실에서 모입니다.", exact=True)
@@ -549,7 +552,8 @@ class BrowserUI(unittest.TestCase):
         room.fill("2")
         self.submit()
         self.focused_and_visible(self.result(2))
-        expect(card.get_by_text("대상이 적혀 있지 않음", exact=True)).to_be_visible()
+        expect(self.page.get_by_role("heading", name="전교 공통 및 기타 변경 1개", exact=True)).to_be_visible()
+        expect(card.get_by_text("대상이 적혀 있지 않음", exact=True)).to_have_count(0)
         expect(other_sentence).to_be_hidden()
         expect(self.page.get_by_role("button", name="변경 카드로 돌아가기")).to_have_count(0)
         expect(self.page.locator(old_href)).to_have_count(0)
@@ -568,7 +572,8 @@ class BrowserUI(unittest.TestCase):
         self.page.keyboard.press("Tab")
         expect(self.page.get_by_role("button", name="변경 카드로 돌아가기")).to_be_focused()
         self.page.keyboard.press("Space")
-        self.focused_and_visible(card.get_by_role("heading", level=4))
+        self.focused_and_visible(link)
+        self.assertTrue(link.evaluate("(link) => document.activeElement === link"))
 
     def test_14_split_merge_and_optional_metadata_stays_off_screen(self):
         self.open()
@@ -670,7 +675,8 @@ class BrowserUI(unittest.TestCase):
             self.page.keyboard.press("Tab")
             self.focused_and_visible(return_button)
             self.page.keyboard.press("Space")
-            self.focused_and_visible(other_card.get_by_role("heading", level=4))
+            self.focused_and_visible(link)
+            self.assertTrue(link.evaluate("(link) => document.activeElement === link"))
             expect(return_button).to_have_count(0)
 
         link.press("Enter")

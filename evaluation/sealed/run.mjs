@@ -22,7 +22,7 @@ function verifyInputs(version, pairsPerAuthor) {
 verifyInputs(3, 12);
 verifyInputs(4, 4);
 assert.equal(sha(new URL('./v3/engine-9d35564.js', import.meta.url)), '6e322c418f3975176a1a2ca6ea8d2ae937c5b7a6655b11a916fd41e9c2affc52', 'v3 engine bytes differ from 9d35564');
-assert.equal(sha(new URL('../../src/changed-sentences.js', import.meta.url)), 'e79ec87a2ea06d05c4c85876b60f6e237825596d398cccca2768c25a1942c2d1', 'release engine bytes differ from 21b7b44');
+assert.equal(sha(new URL('./v4/engine-21b7b44.js', import.meta.url)), 'e79ec87a2ea06d05c4c85876b60f6e237825596d398cccca2768c25a1942c2d1', 'historical v4 engine bytes differ from 21b7b44');
 
 function replay(version, mode = 'historical') {
   const file = fileURLToPath(new URL(`./v${version}/score.mjs`, import.meta.url));
@@ -47,5 +47,9 @@ console.log(JSON.stringify({
     engine: v4.commit,
     v3UsingLegacyProjection: v3Counts(replay(3, 'posthoc-legacy')),
     v3UsingCurrentDefaultTiers: v3Counts(replay(3, 'posthoc-default')),
+  },
+  postHocRepairNotSealed: {
+    liveSourceSha256: sha(new URL('../../src/changed-sentences.js', import.meta.url)),
+    v4UsingRepairedDefaultTiers: v4Counts(replay(4, 'posthoc-repair')),
   },
 }, null, 2));

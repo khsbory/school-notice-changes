@@ -23,7 +23,7 @@ const form = byId('comparison');
 const returnButton = element('button', '변경 카드로 돌아가기');
 returnButton.type = 'button';
 
-let returnHeading = null;
+let evidenceReturn = null;
 let comparisonVersion = 0;
 let interactionVersion = 0;
 let pending = false;
@@ -56,17 +56,23 @@ linkTo(backToInputs, byId('inputs'));
 
 function clearReturn() {
   returnButton.remove();
-  returnHeading = null;
+  evidenceReturn = null;
 }
 
 returnButton.addEventListener('click', () => {
-  const heading = returnHeading;
-  if (heading?.isConnected) {
-    const disclosure = heading.closest('details');
-    if (disclosure) disclosure.open = true;
-    goTo(heading);
+  const invocation = evidenceReturn;
+  if (!invocation?.link.isConnected) {
+    clearReturn();
+    return;
   }
-  clearReturn();
+  const { link } = invocation;
+  const disclosure = link.closest('details');
+  if (disclosure) disclosure.open = true;
+  goTo(link);
+  // Give WebKit time to report the focus change before removing the button.
+  requestAnimationFrame(() => {
+    if (evidenceReturn === invocation) clearReturn();
+  });
 });
 
 function clearResults() {
@@ -204,7 +210,7 @@ function renderEvidence(span) {
   return { text, cue };
 }
 
-function evidenceLink(side, span, label, heading, targets) {
+function evidenceLink(side, span, label, targets) {
   const id = 'evidence-' + comparisonVersion + '-' + side + '-' + span.start + '-' + span.end;
   if (!targets[side].has(id)) {
     const { text: target, cue } = renderEvidence(span);
@@ -221,7 +227,7 @@ function evidenceLink(side, span, label, heading, targets) {
   const link = element('a', editions[side] + ' ' + label);
   linkTo(link, target, () => {
     clearReturn();
-    returnHeading = heading;
+    evidenceReturn = { link };
     target.after(returnButton);
     goTo(target);
   });
@@ -249,7 +255,7 @@ function sentenceCard(card, index, targets) {
         edition.append(cue);
       }
       const label = spans.length > 1 ? '근거 문장 ' + (index + 1) : '근거 문장';
-      edition.append(evidenceLink(side, span, label, heading, targets));
+      edition.append(evidenceLink(side, span, label, targets));
     });
     item.append(edition);
   }
@@ -317,7 +323,7 @@ function addOtherGrades(cards, offset) {
   addSources(details, targets, true);
   details.addEventListener('toggle', () => {
     title.textContent = label + (details.open ? ', 접기' : ', 펼치기');
-    if (!details.open && returnHeading && details.contains(returnHeading)) {
+    if (!details.open && evidenceReturn && details.contains(evidenceReturn.link)) {
       const active = document.activeElement;
       // If closing hid the evidence or return button, resume on the summary.
       if (active === document.body || (details.contains(active) && active !== summary)) goTo(summary);

@@ -40,6 +40,32 @@ function descendants(element, tag) {
 
 function render(original, revised) {
   const elements = new Map();
+  const frames = [];
+  const actions = [];
+  const document = {
+    getElementById: (id) => byId(id),
+    querySelector: () => new Element('a'),
+    createElement(tag) {
+      const node = new Element(tag);
+      node.focus = () => {
+        document.activeElement = node;
+        actions.push(['focus', node]);
+      };
+      node.remove = () => {
+        if (!node.isConnected) return;
+        actions.push(['remove', node, document.activeElement]);
+        node.isConnected = false;
+      };
+      node.after = (sibling) => {
+        node.nextSibling = sibling;
+        sibling.isConnected = true;
+      };
+      node.closest = () => node.disclosure;
+      node.isConnected = true;
+      return node;
+    },
+    addEventListener() {},
+  };
   const byId = (id) => {
     if (!elements.has(id)) elements.set(id, Object.assign(new Element('div'), { id }));
     return elements.get(id);
@@ -56,14 +82,10 @@ function render(original, revised) {
   runInNewContext(source, {
     engine,
     window: { addEventListener() {}, scrollX: 0, scrollY: 0 },
-    document: {
-      getElementById: byId,
-      querySelector: () => new Element('a'),
-      createElement: (tag) => new Element(tag),
-      addEventListener() {},
-    },
+    document,
+    requestAnimationFrame: (callback) => frames.push(callback),
   });
-  return { byId, submit: () => form.events.get('submit')({ preventDefault() {} }) };
+  return { byId, document, actions, frames, submit: () => form.events.get('submit')({ preventDefault() {} }) };
 }
 
 const notice = (n) => [
@@ -138,4 +160,45 @@ test('an only-other-grade comparison serializes a disclosure and clears it on in
   assert.equal(body.childElementCount, 0);
   await submit();
   assert.ok(!descendants(body, 'details')[0].open);
+});
+
+test('return focuses the invoking link synchronously and removes the button after focus', async () => {
+  const { byId, document, actions, frames, submit } = render(notice(2), notice(3));
+  await submit();
+  const body = byId('result-body');
+  const [details] = descendants(body, 'details');
+  const activate = (node) => node.events.get('click')({ preventDefault() {} });
+  const openEvidence = (link) => {
+    activate(link);
+    const target = descendants(body, 'p').find(({ id }) => '#' + id === link.href);
+    assert.equal(document.activeElement, target);
+    target.nextSibling.focus();
+    return target.nextSibling;
+  };
+  for (const group of [body.children[0], details]) {
+    const card = descendants(group, 'li')[0];
+    const link = descendants(card, 'a').at(-1);
+    if (group === details) {
+      details.open = true;
+      link.disclosure = details;
+    }
+    const button = openEvidence(link);
+    if (group === details) details.open = false;
+    activate(button);
+    assert.equal(document.activeElement, link);
+    assert.equal(button.isConnected, true);
+    if (group === details) assert.equal(details.open, true);
+    frames.shift()();
+    assert.equal(button.isConnected, false);
+    assert.deepEqual(actions.slice(-2), [['focus', link], ['remove', button, link]]);
+  }
+
+  const [link, nextLink] = descendants(details, 'a');
+  const button = openEvidence(link);
+  activate(button);
+  openEvidence(nextLink);
+  frames.shift()();
+  assert.equal(button.isConnected, true);
+  byId('classNumber').events.get('input')();
+  assert.equal(button.isConnected, false);
 });

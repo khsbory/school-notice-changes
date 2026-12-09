@@ -55,6 +55,8 @@ const personCue = [
 ].join('|');
 const otherAudienceCue = new RegExp(personCue +
   /|사람|인원|대상자|친구|아이들|아버지|어머니|교장|교감|직원|주민|어른|외부인/u.source, 'u');
+// A leading "per group" adjunct describes distribution within the audience.
+const perGroup = /^모둠마다(?=\s)\s*/u;
 // Match stems so that particles, plurals and compounds retain their cues.
 // Try formal declarations first so clause parsing starts at the full lead.
 const audienceCue = new RegExp([
@@ -376,13 +378,14 @@ function changesDocumentTopic(text, documentEvent) {
   return current !== next && !current.endsWith(' ' + next) && !next.endsWith(' ' + current);
 }
 
-function scopedRows(input, side) {
+function scopedRows(input, side, readingOrder) {
   let section = 0;
   let sectionLabel = '';
   let headingScope = all;
   let inHeading = false;
   let inDocumentScope = false;
   let documentEvent;
+  let titleAudience;
   let paragraphScope;
   let previousEvent;
   return segment(input, side).map((row, index) => {
@@ -418,6 +421,8 @@ function scopedRows(input, side) {
     // A body can borrow scope only when it has no audience wording. Direct
     // declarations account for their own cues, including any exact clauses.
     const interruptsAudience = clauses ? clauses.scope === unknown : text.search(audienceCue) !== -1;
+    const documentTopicChanged = inDocumentScope && !row.heading && !interruptsAudience && !match &&
+      changesDocumentTopic(row.content, documentEvent);
     const paragraphDeclaration = match?.index === 0 && clauses && !interruptsAudience && !clauses.multiple && !transition &&
       (!inHeading || inDocumentScope || !headingScope) && row.lineStart && /^\s*[:：]/u.test(remainder);
     const body = normalize(transition + beforeMatch + (clauses?.body ?? rest));
@@ -473,8 +478,7 @@ function scopedRows(input, side) {
       if (!inHeading && !paragraphScope && !row.paragraphBreak && previousEvent &&
           refersToEvent(text, previousEvent.event)) scope = previousEvent.scope;
     }
-    if (!row.heading && !interruptsAudience && inDocumentScope &&
-        (clauses?.multiple || (!match && changesDocumentTopic(row.content, documentEvent)))) {
+    if (!row.heading && !interruptsAudience && inDocumentScope && (clauses?.multiple || documentTopicChanged)) {
       if (!match) scope = unknown;
       paragraphScope = undefined;
       headingScope = unknown;
@@ -484,11 +488,26 @@ function scopedRows(input, side) {
     if (!row.heading && writtenAudience && hasUnscopedClause(rest)) {
       writtenAudience = undefined;
     }
+    // Track written numeric titles separately from legacy scope, which can
+    // resume after a direct declaration or be inferred from event prose.
+    let inheritedAudience;
+    if (readingOrder && row.heading) {
+      titleAudience = writtenAudience && writtenAudience !== all ? declared : undefined;
+    } else if (titleAudience) {
+      const bodyWithoutAdjunct = text.replace(perGroup, '');
+      const recipientCue = text === bodyWithoutAdjunct ? interruptsAudience : bodyWithoutAdjunct.search(audienceCue) !== -1;
+      if (match || row.uncertain || documentTopicChanged || recipientCue ||
+          otherAudienceCue.test(bodyWithoutAdjunct) || hasUnscopedClause(text)) {
+        titleAudience = undefined;
+      } else {
+        inheritedAudience = titleAudience;
+      }
+    }
     const inlineAudience = Boolean(match && !row.heading && !paragraphDeclaration);
     const event = inlineAudience && !inHeading && !paragraphScope && !clauses.multiple &&
       scope !== unknown && scope !== all && eventAntecedent(body);
     previousEvent = event ? { event, scope } : undefined;
-    return { ...row, section, sectionLabel, scope, body, inlineAudience, writtenAudience,
+    return { ...row, section, sectionLabel, scope, body, inlineAudience, writtenAudience, inheritedAudience,
       namedClasses: clauses?.namedClasses ?? declared.namedClasses,
       explicitSchoolwide: writtenAudience === all && Boolean(explicitSchoolwide),
       key: JSON.stringify([normalize(row.text), alignmentScopeKey(scope)]) };
@@ -884,8 +903,8 @@ function* changedGroups(original, revised, grade, classNumber, readingOrder = fa
   if (!grades.includes(grade) || !Number.isSafeInteger(classNumber) || classNumber < 1) {
     throw new RangeError('Expected grade 1–6 and a positive integer class number');
   }
-  const before = scopedRows(original, 'original');
-  const after = scopedRows(revised, 'revised');
+  const before = scopedRows(original, 'original', readingOrder);
+  const after = scopedRows(revised, 'revised', readingOrder);
   for (const [left, right] of changes(before, after, exactAnchors(before, after))) {
     yield* groupGap(left, right, readingOrder);
   }
@@ -922,24 +941,28 @@ export function compareReadingOrder(original, revised, grade, classNumber) {
   const general = [];
   const otherGradeCards = [];
   function editionTier(rows) {
-    if (rows.some(({ writtenAudience }) => writtenAudience && writtenAudience !== all &&
-        applies(writtenAudience, grade, classNumber))) return 1;
-    if (rows.length && rows.every(({ writtenAudience, scope, text }) =>
-      writtenAudience?.[grade - 1] === '' && !applies(scope, grade, classNumber) &&
-      !otherAudienceCue.test(text))) return 3;
+    if (rows.some(({ writtenAudience, inheritedAudience }) => {
+      const audience = inheritedAudience?.written ?? writtenAudience;
+      return audience && audience !== all && applies(audience, grade, classNumber);
+    })) return 1;
+    if (rows.length && rows.every(({ writtenAudience, inheritedAudience, scope, text }) =>
+      inheritedAudience ? inheritedAudience.written[grade - 1] === ''
+        : writtenAudience?.[grade - 1] === '' && !applies(scope, grade, classNumber) &&
+          !otherAudienceCue.test(text))) return 3;
     return 2;
   }
-  function exclusivelySelected({ writtenAudience, namedClasses }) {
-    return writtenAudience && writtenAudience !== all &&
-      writtenAudience.every((rooms, index) => index === grade - 1
+  function exclusivelySelected({ writtenAudience, inheritedAudience, namedClasses }) {
+    const audience = inheritedAudience?.written ?? writtenAudience;
+    return audience && audience !== all &&
+      audience.every((rooms, index) => index === grade - 1
         ? rooms === '*' || rooms === String(classNumber) : rooms === '') &&
       // A grade-wide declaration absorbs class restrictions in the scope
       // union. Keep separately named classes available for ordering.
-      namedClasses.every((room) => room === classNumber);
+      (inheritedAudience?.namedClasses ?? namedClasses).every((room) => room === classNumber);
   }
   for (const [oldRows, newRows] of changedGroups(original, revised, grade, classNumber, true)) {
     const rows = [...oldRows, ...newRows];
-    const audienceUnspecified = rows.some(({ writtenAudience }) => !writtenAudience);
+    const audienceUnspecified = rows.some(({ writtenAudience, inheritedAudience }) => !writtenAudience && !inheritedAudience);
     const tier = Math.min(editionTier(oldRows), editionTier(newRows));
     const card = { ...changeCard(oldRows, newRows), tier, audienceUnspecified };
     if (tier === 1) {
