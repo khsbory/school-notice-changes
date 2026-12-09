@@ -1,0 +1,417 @@
+import { compareReadingOrder, noticeInputError } from './engine.js';
+import examples from './examples.js';
+
+const byId = (id) => document.getElementById(id);
+const controls = {
+  originalText: byId('originalText'),
+  revisedText: byId('revisedText'),
+  grade: byId('grade'),
+  classNumber: byId('classNumber'),
+};
+const editions = { original: '원문', revised: '수정본' };
+const status = byId('comparison-status');
+const results = byId('results');
+const resultTitle = byId('result-title');
+const resultBody = byId('result-body');
+const skipToResults = byId('skip-to-results');
+const backToInputs = byId('back-to-inputs');
+const errorSummary = byId('errors');
+const errorTitle = byId('error-title');
+const errorList = byId('error-list');
+const generalError = byId('general-error');
+const form = byId('comparison');
+const returnButton = element('button', '변경 카드로 돌아가기');
+returnButton.type = 'button';
+
+let returnHeading = null;
+let comparisonVersion = 0;
+let interactionVersion = 0;
+let pending = false;
+let pendingScrollX;
+let pendingScrollY;
+
+function element(tag, value) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+
+function goTo(target) {
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start', inline: 'nearest' });
+  if (pending) rememberScrollPosition();
+}
+
+function linkTo(link, target, navigate = () => goTo(target)) {
+  link.href = '#' + target.id;
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    navigate();
+  });
+}
+
+linkTo(document.querySelector('.site-skip'), byId('main'));
+linkTo(skipToResults, resultTitle);
+linkTo(backToInputs, byId('inputs'));
+
+function clearReturn() {
+  returnButton.remove();
+  returnHeading = null;
+}
+
+returnButton.addEventListener('click', () => {
+  const heading = returnHeading;
+  if (heading?.isConnected) {
+    const disclosure = heading.closest('details');
+    if (disclosure) disclosure.open = true;
+    goTo(heading);
+  }
+  clearReturn();
+});
+
+function clearResults() {
+  clearReturn();
+  results.hidden = true;
+  resultTitle.hidden = true;
+  resultTitle.textContent = '';
+  resultBody.replaceChildren();
+  skipToResults.hidden = true;
+  backToInputs.hidden = true;
+}
+
+function setBusy(busy) {
+  pending = busy;
+  results.setAttribute('aria-busy', String(busy));
+  if (busy) {
+    results.removeAttribute('aria-labelledby');
+    results.setAttribute('aria-label', '비교 결과');
+    results.hidden = false;
+  } else {
+    results.removeAttribute('aria-label');
+    results.setAttribute('aria-labelledby', resultTitle.id);
+    results.hidden = resultTitle.hidden;
+  }
+}
+
+function clearError(field) {
+  const description = byId(field + '-error');
+  controls[field].removeAttribute('aria-invalid');
+  controls[field].removeAttribute('aria-describedby');
+  description.textContent = '';
+  description.hidden = true;
+  errorList.querySelector('[data-field="' + field + '"]')?.remove();
+  errorList.hidden = !errorList.childElementCount;
+  errorSummary.hidden = errorList.hidden && generalError.hidden;
+}
+
+function inputError(field) {
+  const control = controls[field];
+  if (field === 'grade') return /^[1-6]$/.test(control.value) ? undefined : 'invalid-grade';
+  if (field === 'classNumber') {
+    const value = control.valueAsNumber;
+    return Number.isSafeInteger(value) && value >= 1 ? undefined : 'invalid-class';
+  }
+  return noticeInputError(control.value);
+}
+
+function recheckError(field) {
+  if (!controls[field].hasAttribute('aria-invalid')) return;
+  const error = inputError(field);
+  if (error) showFieldError(field, error);
+  else clearError(field);
+}
+
+function errorMessage(field, code) {
+  if (code === 'segment-limit') return '문장이나 구간이 너무 많거나 너무 깁니다.';
+  if (field === 'grade') return '1학년부터 6학년 중에서 선택해 주세요.';
+  if (field === 'classNumber') return '반을 입력해 주세요. 반은 1 이상의 정수입니다.';
+  return '글을 입력해 주세요. 두 판은 각각 24,000자까지 입력할 수 있습니다.';
+}
+
+function showFieldError(field, code) {
+  const control = controls[field];
+  const description = byId(field + '-error');
+  const message = errorMessage(field, code);
+  let link = errorList.querySelector('[data-field="' + field + '"] a');
+  if (!link) {
+    description.hidden = false;
+    control.setAttribute('aria-invalid', 'true');
+    control.setAttribute('aria-describedby', description.id);
+    link = element('a');
+    linkTo(link, control);
+    const item = element('li');
+    item.dataset.field = field;
+    item.append(link);
+    errorList.append(item);
+  }
+  if (description.textContent !== message) {
+    description.textContent = message;
+    link.textContent = control.labels[0].textContent + ': ' + message;
+  }
+}
+
+function showErrors(errors, mayFocus) {
+  generalError.hidden = Boolean(errors);
+  for (const [field, code] of Object.entries(errors ?? {})) showFieldError(field, code);
+  errorList.hidden = !errorList.childElementCount;
+  errorSummary.hidden = false;
+  if (mayFocus) goTo(errorTitle);
+}
+
+function inputsChanged(fieldsChanged) {
+  for (const field of fieldsChanged) recheckError(field);
+  if (resultTitle.hidden && !pending) return;
+  comparisonVersion++;
+  clearResults();
+  setBusy(false);
+  status.textContent = '다시 비교해 주세요';
+}
+
+for (const [field, control] of Object.entries(controls)) {
+  control.addEventListener('input', () => inputsChanged([field]));
+}
+
+examples.forEach(([original, revised], index) => {
+  const name = '예시 ' + (index + 1);
+  const button = element('button', name);
+  button.type = 'button';
+  button.setAttribute('aria-label', name + ' 불러오기');
+  button.addEventListener('click', () => {
+    const values = { originalText: original, revisedText: revised };
+    const changed = Object.keys(values).filter((field) => controls[field].value !== values[field]);
+    if (!changed.length) return;
+    for (const field of changed) controls[field].value = values[field];
+    inputsChanged(changed);
+  });
+  byId('examples').append(button);
+});
+
+function renderEvidence(span) {
+  const text = element('p');
+  text.className = 'source-text';
+  const changed = [];
+  let cursor = 0;
+  for (const { start, end } of span.highlights) {
+    const from = start - span.start;
+    const to = end - span.start;
+    const value = span.text.slice(from, to);
+    text.append(span.text.slice(cursor, from), element('mark', value));
+    changed.push(value);
+    cursor = to;
+  }
+  text.append(span.text.slice(cursor));
+  const cue = changed.length ? element('span', '바뀜: ' + changed.join(', ')) : null;
+  return { text, cue };
+}
+
+function evidenceLink(side, span, label, heading, targets) {
+  const id = 'evidence-' + comparisonVersion + '-' + side + '-' + span.start + '-' + span.end;
+  if (!targets[side].has(id)) {
+    const { text: target, cue } = renderEvidence(span);
+    target.id = id;
+    target.tabIndex = -1;
+    if (cue) {
+      cue.id = id + '-description';
+      cue.hidden = true;
+      target.setAttribute('aria-describedby', cue.id);
+    }
+    targets[side].set(id, { target, cue, start: span.start, end: span.end });
+  }
+  const { target } = targets[side].get(id);
+  const link = element('a', editions[side] + ' ' + label);
+  linkTo(link, target, () => {
+    clearReturn();
+    returnHeading = heading;
+    target.after(returnButton);
+    goTo(target);
+  });
+  return link;
+}
+
+function sentenceCard(card, index, targets) {
+  const item = element('li');
+  const heading = element('h4', '바뀐 문장 묶음 ' + (index + 1));
+  heading.tabIndex = -1;
+  item.append(heading);
+  if (card.conditional) item.append(element('p', '조건 있음'));
+  if (card.tier === 2 && card.audienceUnspecified) item.append(element('p', '대상이 적혀 있지 않음'));
+  for (const [side, title] of Object.entries(editions)) {
+    const edition = element('div');
+    edition.className = 'card-edition';
+    edition.append(element('p', title));
+    const spans = card[side];
+    if (!spans.length) edition.append(element('p', '해당 판에 대응 문장 없음'));
+    spans.forEach((span, index) => {
+      const { text, cue } = renderEvidence(span);
+      edition.append(text);
+      if (cue) {
+        cue.className = 'speech-cue';
+        edition.append(cue);
+      }
+      const label = spans.length > 1 ? '근거 문장 ' + (index + 1) : '근거 문장';
+      edition.append(evidenceLink(side, span, label, heading, targets));
+    });
+    item.append(edition);
+  }
+  return item;
+}
+
+function addSources(container, targets, otherGrades = false) {
+  if (!targets.original.size && !targets.revised.size) return;
+  const sources = element('div');
+  sources.className = 'sources';
+  const sourceTitles = otherGrades
+    ? { original: '다른 학년 원래 공지', revised: '다른 학년 수정 공지' }
+    : editions;
+  for (const [side, label] of Object.entries(sourceTitles)) {
+    const region = element('section');
+    const heading = element(otherGrades ? 'h4' : 'h3', label);
+    heading.id = (otherGrades ? 'other-source-title-' : 'source-title-') + side;
+    region.setAttribute('aria-labelledby', heading.id);
+    region.append(heading);
+    const paragraphs = [...targets[side].values()].sort((a, b) => a.start - b.start || a.end - b.end);
+    if (!paragraphs.length) region.append(element('p', '표시할 근거 없음'));
+    for (const { target, cue } of paragraphs) {
+      const excerpt = element('div');
+      excerpt.append(target);
+      if (cue) excerpt.append(cue);
+      region.append(excerpt);
+    }
+    sources.append(region);
+  }
+  container.append(sources);
+}
+
+function addCardList(group, cards, offset, targets) {
+  if (cards.length) {
+    const list = element('ul');
+    list.append(...cards.map((card, index) => sentenceCard(card, offset + index, targets)));
+    group.append(list);
+  }
+}
+
+function addDefaultGroups(cards, targets) {
+  let offset = 0;
+  const groups = ['우리 아이 학년·반 변경', '전교 공통 및 기타 변경'];
+  groups.forEach((label, index) => {
+    const tierCards = cards.filter((card) => card.tier === index + 1);
+    const group = element('div');
+    group.className = 'change-group';
+    group.append(element('h3', label + ' ' + tierCards.length + '개'));
+    addCardList(group, tierCards, offset, targets);
+    offset += tierCards.length;
+    resultBody.append(group);
+  });
+}
+
+function addOtherGrades(cards, offset) {
+  const targets = { original: new Map(), revised: new Map() };
+  const details = element('details');
+  details.className = 'change-group';
+  const summary = element('summary');
+  const label = '다른 학년 변경 ' + cards.length + '개';
+  const title = element('h3', label + ', 펼치기');
+  summary.append(title);
+  details.append(summary);
+  addCardList(details, cards, offset, targets);
+  addSources(details, targets, true);
+  details.addEventListener('toggle', () => {
+    title.textContent = label + (details.open ? ', 접기' : ', 펼치기');
+    if (!details.open && returnHeading && details.contains(returnHeading)) {
+      const active = document.activeElement;
+      // If closing hid the evidence or return button, resume on the summary.
+      if (active === document.body || (details.contains(active) && active !== summary)) goTo(summary);
+      clearReturn();
+    }
+  });
+  resultBody.append(details);
+}
+
+function showResults({ defaultCards, otherGradeCards }) {
+  resultTitle.textContent = '바뀐 문장 묶음 ' + (defaultCards.length + otherGradeCards.length) + '개';
+  const targets = { original: new Map(), revised: new Map() };
+  if (defaultCards.length) {
+    addDefaultGroups(defaultCards, targets);
+  } else if (otherGradeCards.length) {
+    resultBody.append(element('p', '기본으로 표시할 변경이 없습니다.'));
+  } else {
+    resultBody.append(element('p', '바뀐 문장을 찾지 못했습니다.'));
+  }
+  if (otherGradeCards.length) addOtherGrades(otherGradeCards, defaultCards.length);
+  addSources(resultBody, targets);
+  resultTitle.hidden = false;
+  skipToResults.hidden = false;
+  backToInputs.hidden = false;
+}
+
+function recordInteraction() {
+  interactionVersion++;
+}
+
+function rememberScrollPosition() {
+  pendingScrollX = window.scrollX;
+  pendingScrollY = window.scrollY;
+}
+
+function viewportMoved() {
+  return window.scrollX !== pendingScrollX || window.scrollY !== pendingScrollY;
+}
+
+for (const eventType of ['keydown', 'pointerdown', 'click', 'focusin']) {
+  document.addEventListener(eventType, recordInteraction, true);
+}
+for (const eventType of ['wheel', 'touchmove']) {
+  document.addEventListener(eventType, recordInteraction, { capture: true, passive: true });
+}
+document.addEventListener('scroll', () => {
+  if (pending && viewportMoved()) recordInteraction();
+}, { passive: true });
+window.addEventListener('blur', recordInteraction);
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const version = ++comparisonVersion;
+  const interaction = interactionVersion;
+  clearResults();
+  setBusy(true);
+  status.textContent = '비교 중';
+  rememberScrollPosition();
+
+  const errors = {};
+  for (const field of Object.keys(controls)) {
+    const error = inputError(field);
+    if (error) errors[field] = error;
+  }
+  const invalid = Object.keys(errors).length > 0;
+  let result;
+  if (!invalid) {
+    try {
+      const comparison = compareReadingOrder(
+        controls.originalText.value,
+        controls.revisedText.value,
+        Number(controls.grade.value),
+        controls.classNumber.valueAsNumber,
+      );
+      result = typeof comparison?.then === 'function' ? await comparison : comparison;
+    } catch {
+      // A comparison failure uses the general error description below.
+    }
+  }
+
+  if (version !== comparisonVersion) return;
+  const mayFocus = interaction === interactionVersion && !viewportMoved();
+  if (!result) {
+    setBusy(false);
+    status.textContent = '';
+    showErrors(invalid ? errors : null, mayFocus);
+  } else {
+    generalError.hidden = true;
+    for (const field of Object.keys(controls)) clearError(field);
+    showResults(result);
+    setBusy(false);
+    status.textContent = '';
+    if (mayFocus) goTo(resultTitle);
+  }
+});
+
+form.querySelector('button[type="submit"]').disabled = false;

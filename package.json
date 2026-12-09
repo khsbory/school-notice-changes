@@ -1,0 +1,9 @@
+{
+  "name": "school-notice-comparison",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}

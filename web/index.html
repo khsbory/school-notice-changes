@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <title>다시 읽지 않는 가정통신문</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="site-skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="page-width">
+      <h1>다시 읽지 않는 가정통신문</h1>
+      <p>원래 공지와 수정 공지를 붙여 넣으면, 우리 아이 학년·반 변경부터 볼 수 있습니다. 전교 공통 및 기타 변경이 이어지며, 다른 학년 변경은 펼쳐서 볼 수 있습니다.</p>
+    </div>
+  </header>
+  <main id="main" class="page-width" tabindex="-1">
+    <a id="skip-to-results" href="#result-title" hidden>결과로 건너뛰기</a>
+
+    <section class="panel" aria-labelledby="inputs">
+      <h2 id="inputs" tabindex="-1">두 판 입력</h2>
+      <div id="errors" class="error-summary" hidden>
+        <h3 id="error-title" tabindex="-1">비교할 수 없음</h3>
+        <ul id="error-list" hidden></ul>
+        <p id="general-error" hidden>비교를 끝내지 못했습니다. 다시 시도해 주세요.</p>
+      </div>
+
+      <form id="comparison" novalidate>
+        <div class="editions">
+          <div>
+            <label for="originalText">원문 붙여넣기</label>
+            <textarea id="originalText" rows="9" spellcheck="false"></textarea>
+            <p class="field-error" id="originalText-error" hidden></p>
+          </div>
+          <div>
+            <label for="revisedText">수정본 붙여넣기</label>
+            <textarea id="revisedText" rows="9" spellcheck="false"></textarea>
+            <p class="field-error" id="revisedText-error" hidden></p>
+          </div>
+        </div>
+        <div class="pupil">
+          <div>
+            <label for="grade">학년</label>
+            <select id="grade">
+              <option value="">선택</option>
+              <option value="1">1학년</option>
+              <option value="2">2학년</option>
+              <option value="3">3학년</option>
+              <option value="4">4학년</option>
+              <option value="5">5학년</option>
+              <option value="6">6학년</option>
+            </select>
+            <p class="field-error" id="grade-error" hidden></p>
+          </div>
+          <div>
+            <label for="classNumber">반</label>
+            <input id="classNumber" type="number" min="1" step="1" inputmode="numeric">
+            <p class="field-error" id="classNumber-error" hidden></p>
+          </div>
+        </div>
+        <button class="primary" type="submit" disabled>두 판 비교</button>
+      </form>
+      <div class="examples">
+        <p id="example-label">예시 불러오기</p>
+        <div id="examples" role="group" aria-labelledby="example-label"></div>
+      </div>
+    </section>
+
+    <p id="comparison-status" role="status" aria-atomic="true"></p>
+    <section id="results" class="panel" aria-labelledby="result-title" aria-busy="false" hidden>
+      <h2 id="result-title" tabindex="-1" hidden></h2>
+      <a id="back-to-inputs" href="#inputs" hidden>입력으로 돌아가기</a>
+      <div id="result-body"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p class="page-width">입력한 공지는 이 페이지의 브라우저 메모리에서만 비교합니다.</p>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

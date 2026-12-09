@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/coverage/
+/.env*
+/.secrets/
+*.zip
+npm-debug.log*
