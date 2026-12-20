@@ -1,5 +1,17 @@
+"""Offline Chromium tests. Run from the app root after npm run build.
+
+Set CHROMIUM_EXECUTABLE for a host-provisioned Chromium and AXE_CORE_PATH for
+the full suite. PDF tests generate Korean CID-font fixtures by default.
+PDF_FIXTURE_DIR can point at an independent fixture directory with cases.json:
+an array of {name, original, revised, originalText, revisedText, originalPages,
+revisedPages} objects. original/revised are PDF filenames relative to that
+directory. Texts are the exact expected pasted notices (including line
+breaks). Supply paragraph, heading/table, and multi-page comparisons.
+"""
+
 import functools
 import hashlib
+import json
 import os
 from pathlib import Path
 import threading
@@ -7,6 +19,7 @@ import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import expect, sync_playwright
+from pdf_cases import CASES, korean_pdf
 
 
 APP = Path(__file__).resolve().parents[1]
@@ -19,6 +32,25 @@ REVISED = (
     "이번 주에는 책을 읽습니다. 비가 오면 5월 3일 오후 3시에 체육관에서 모입니다. "
     "책은 3권씩 나눕니다. 활동을 마칩니다."
 )
+
+
+def pdf_scenarios():
+    directory = os.environ.get("PDF_FIXTURE_DIR")
+    if not directory:
+        return [
+            (name, korean_pdf(a), korean_pdf(b), len(a), len(b), original, revised)
+            for name, a, b, original, revised in CASES
+        ]
+    directory = Path(directory)
+    manifest = json.loads((directory / "cases.json").read_text(encoding="utf-8"))
+    return [
+        (
+            case["name"], (directory / case["original"]).read_bytes(),
+            (directory / case["revised"]).read_bytes(), case["originalPages"],
+            case["revisedPages"], case["originalText"], case["revisedText"],
+        )
+        for case in manifest
+    ]
 
 
 def tiered_notice(number):
@@ -725,6 +757,197 @@ class BrowserUI(unittest.TestCase):
         summary.press("Space")
         expect(section.locator("li")).to_be_visible()
         self.assertNotEqual(link.get_attribute("href"), old_href)
+
+    def test_17_pdf_import_buttons_are_visible_and_keyboard_reachable(self):
+        self.open()
+        label = "PDF에서 불러오기"
+        buttons = self.page.get_by_role("button").filter(has_text=label)
+        expect(buttons).to_have_count(2)
+
+        pending = {}
+        for input_label in ("원문 붙여넣기", "수정본 붙여넣기"):
+            edition = self.page.locator(".editions > *").filter(
+                has=self.page.get_by_label(input_label, exact=True)
+            )
+            button = edition.get_by_role("button").filter(has_text=label)
+            expect(button).to_have_count(1)
+            expect(button).to_be_visible()
+            expect(button).to_have_text(label, use_inner_text=True)
+            pending[input_label] = button
+
+        for _ in range(20):
+            self.page.keyboard.press("Tab")
+            pending = {
+                input_label: button for input_label, button in pending.items()
+                if not button.and_(self.page.locator(":focus")).count()
+            }
+            if not pending:
+                break
+        self.assertFalse(pending, f"PDF buttons skipped by Tab for {', '.join(pending)}")
+
+
+    def choose_pdf(self, side, data):
+        button = self.page.get_by_role("button", name=f"{side} PDF에서 불러오기", exact=True)
+        button.focus()
+        with self.page.expect_file_chooser() as selected:
+            self.page.keyboard.press("Enter")
+        chooser = selected.value
+        self.assertFalse(chooser.is_multiple())
+        chooser.set_files({"name": "private-notice.pdf", "mimeType": "application/pdf", "buffer": data})
+
+    def test_18_korean_pdf_results_and_network(self):
+        self.context.set_default_timeout(10000)
+        self.open()
+        requests = []
+        navigations = []
+        popups = []
+        self.context.on("request", lambda request: requests.append(request))
+        self.page.on("framenavigated", lambda frame: navigations.append(frame.url))
+        self.page.on("popup", lambda popup: popups.append(popup))
+        session = self.context.new_cdp_session(self.page)
+        nodes = session.send("Accessibility.getFullAXTree")["nodes"]
+        for side in ("원문", "수정본"):
+            name = f"{side} PDF에서 불러오기"
+            self.assertEqual(sum(node.get("role", {}).get("value") == "button" and
+                                 node.get("name", {}).get("value") == name for node in nodes), 1)
+        scenarios = pdf_scenarios()
+        self.assertGreaterEqual(len(scenarios), 3)
+        self.assertTrue(any(max(scenario[3:5]) > 1 for scenario in scenarios))
+        for name, original_pdf, revised_pdf, original_pages, revised_pages, original, revised in scenarios:
+            with self.subTest(name=name):
+                self.notice(original, revised)
+                self.submit()
+                self.focused_and_visible(self.result())
+                body = self.page.locator("#result-body")
+                # Generated evidence IDs contain a comparison version. Compare the
+                # card and source text and the destinations of their evidence links.
+                snapshot = """body => ({
+                    cards: [...body.querySelectorAll('.change-group li')].map(card => card.textContent),
+                    sources: [...body.querySelectorAll('.sources')].map(source => source.textContent),
+                    evidence: [...body.querySelectorAll('.change-group li a')].map(link =>
+                        document.getElementById(link.hash.slice(1)).textContent)
+                })"""
+                pasted = body.evaluate(snapshot)
+                self.assertTrue(pasted["cards"] and pasted["sources"] and pasted["evidence"])
+                for side, data, pages, value in (
+                    ("원문", original_pdf, original_pages, original),
+                    ("수정본", revised_pdf, revised_pages, revised),
+                ):
+                    status = self.page.locator(".editions > div").filter(
+                        has=self.page.get_by_label(f"{side} 붙여넣기", exact=True)
+                    ).locator('[aria-live="polite"]')
+                    self.choose_pdf(side, data)
+                    length = len(value.encode("utf-16-le")) // 2
+                    expect(status).to_have_text(f"{pages}쪽에서 글자 {length}자를 불러왔습니다", timeout=10000)
+                    expect(self.page.get_by_label(f"{side} 붙여넣기", exact=True)).to_have_value(value)
+                    expect(self.page.locator("#results")).to_be_hidden()
+                self.submit()
+                self.focused_and_visible(self.result())
+                self.assertEqual(body.evaluate(snapshot), pasted)
+        self.page.wait_for_load_state("networkidle")
+        allowed = {
+            "/pdf-import.js", "/pdfjs/pdf.min.mjs", "/pdfjs/pdf.worker.min.mjs",
+        }
+        allowed.update(
+            "/" + line.strip().removeprefix("- ")
+            for line in (APP / "amplify.yml").read_text(encoding="utf-8").splitlines()
+            if line.startswith("      - pdfjs/cmaps/") and line.endswith(".bcmap")
+        )
+        if not os.environ.get("PDF_FIXTURE_DIR"):
+            self.assertTrue(any(request.url.endswith("/pdfjs/cmaps/UniKS-UCS2-H.bcmap")
+                                for request in requests))
+        for request in requests:
+            self.assertEqual(request.method, "GET")
+            self.assertIsNone(request.post_data_buffer)
+            self.assertTrue(request.url.startswith(self.url + "/"))
+            self.assertIn(request.url.removeprefix(self.url), allowed)
+        self.assertEqual(navigations, [])
+        self.assertEqual(popups, [])
+        self.assertEqual(self.page_errors, [])
+
+    def test_19_pdf_failure_preserves_results_and_focuses_input(self):
+        self.open()
+        self.notice()
+        self.submit()
+        expect(self.result()).to_be_visible()
+        for side, data, value in (
+            ("원문", korean_pdf([[]]), ORIGINAL),
+            ("수정본", b"not a PDF", REVISED),
+            ("원문", korean_pdf([[]] * 51), ORIGINAL),
+            ("수정본", b"x" * (10 * 1024 * 1024 + 1), REVISED),
+        ):
+            self.choose_pdf(side, data)
+            control = self.page.get_by_label(f"{side} 붙여넣기", exact=True)
+            expect(control).to_be_focused(timeout=10000)
+            expect(control).to_have_value(value)
+            expect(self.result()).to_be_visible()
+            status = control.locator("..").locator('[aria-live="polite"]')
+            expect(status).to_have_text("이 PDF에서 글자를 읽지 못했습니다. 글을 복사해 붙여 넣어 주세요")
+        self.assertEqual(self.page_errors, [])
+
+    def test_20_pdf_selection_and_manual_edit_cancel_pending_reads(self):
+        self.open()
+        self.notice()
+        original = self.page.get_by_label("원문 붙여넣기", exact=True)
+        status = original.locator("..").locator('[aria-live="polite"]')
+        self.page.evaluate("""() => {
+            const read = File.prototype.arrayBuffer;
+            const WorkerConstructor = window.Worker;
+            window.pendingReads = [];
+            window.workerStarts = 0;
+            File.prototype.arrayBuffer = function () {
+                return new Promise(resolve => pendingReads.push(async () => resolve(await read.call(this))));
+            };
+            window.Worker = class extends WorkerConstructor {
+                constructor(...args) {
+                    super(...args);
+                    workerStarts++;
+                }
+            };
+        }""")
+        older = korean_pdf([["2학년은 강당에서 모입니다."]])
+        newer_text = "2학년은 체육관에서 모입니다."
+        self.choose_pdf("원문", older)
+        self.page.wait_for_function("pendingReads.length === 1")
+        original.fill("직접 붙여 넣은 원문")
+        original.fill(ORIGINAL)
+        self.page.evaluate("pendingReads.shift()()")
+        self.assertEqual(self.page.evaluate("workerStarts"), 0)
+        expect(original).to_have_value(ORIGINAL)
+        expect(status).to_have_text("")
+
+        self.choose_pdf("원문", older)
+        self.page.wait_for_function("pendingReads.length === 1")
+        self.choose_pdf("원문", korean_pdf([[newer_text]]))
+        self.page.wait_for_function("pendingReads.length === 2")
+        self.page.evaluate("pendingReads.pop()()")
+        expect(original).to_have_value(newer_text, timeout=10000)
+        self.page.evaluate("pendingReads.shift()()")
+        self.assertEqual(self.page.evaluate("workerStarts"), 1)
+        expect(original).to_have_value(newer_text)
+        expect(status).to_have_text(f"1쪽에서 글자 {len(newer_text)}자를 불러왔습니다")
+
+        revised = self.page.get_by_label("수정본 붙여넣기", exact=True)
+        revised_status = revised.locator("..").locator('[aria-live="polite"]')
+        original_button = self.page.get_by_role("button", name="원문 PDF에서 불러오기", exact=True)
+        revised_text = "2학년은 교실에서 모입니다."
+        for return_to_original in (False, True):
+            with self.subTest(return_to_original=return_to_original):
+                self.choose_pdf("원문", b"not a PDF")
+                self.page.wait_for_function("pendingReads.length === 1")
+                self.choose_pdf("수정본", korean_pdf([[revised_text]]))
+                revised.focus()
+                self.page.wait_for_function("pendingReads.length === 2")
+                self.page.evaluate("pendingReads.pop()()")
+                expect(revised_status).to_have_text(f"1쪽에서 글자 {len(revised_text)}자를 불러왔습니다")
+                target = original_button if return_to_original else revised
+                target.focus()
+                self.page.evaluate("pendingReads.shift()()")
+                expect(status).to_have_text("이 PDF에서 글자를 읽지 못했습니다. 글을 복사해 붙여 넣어 주세요")
+                expect(target).to_be_focused()
+                expect(original).to_have_value(newer_text)
+                expect(revised).to_have_value(revised_text)
+        self.assertEqual(self.page_errors, [])
 
 
 if __name__ == "__main__":

@@ -87,6 +87,7 @@ button:hover { background: #e4f0ea; }
 button:disabled { cursor: default; opacity: .65; }
 .primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
 .primary:hover { background: #103c30; }
+.pdf-button { margin-block: .45rem; }
 [aria-invalid=true] { border: 2px solid #9e2727; }
 .field-error, .error-summary { color: #851e1e; }
 .field-error { margin-top: .35rem; }

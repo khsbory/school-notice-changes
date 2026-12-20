@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'">
   <title>다시 읽지 않는 가정통신문</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
@@ -32,11 +32,17 @@
           <div>
             <label for="originalText">원문 붙여넣기</label>
             <textarea id="originalText" rows="9" spellcheck="false"></textarea>
+            <button type="button" id="originalText-pdf-button" class="pdf-button" aria-label="원문 PDF에서 불러오기" disabled>PDF에서 불러오기</button>
+            <input id="originalText-pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+            <p id="originalText-pdf-status" aria-live="polite" aria-atomic="true"></p>
             <p class="field-error" id="originalText-error" hidden></p>
           </div>
           <div>
             <label for="revisedText">수정본 붙여넣기</label>
             <textarea id="revisedText" rows="9" spellcheck="false"></textarea>
+            <button type="button" id="revisedText-pdf-button" class="pdf-button" aria-label="수정본 PDF에서 불러오기" disabled>PDF에서 불러오기</button>
+            <input id="revisedText-pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+            <p id="revisedText-pdf-status" aria-live="polite" aria-atomic="true"></p>
             <p class="field-error" id="revisedText-error" hidden></p>
           </div>
         </div>

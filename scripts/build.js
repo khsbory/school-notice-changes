@@ -10,9 +10,44 @@ if (dirname(output) !== resolve(app) || lstatSync(output, { throwIfNoEntry: fals
 const assets = [
   ['web/index.html', 'index.html'],
   ['web/app.js', 'app.js'],
+  ['web/pdf-import.js', 'pdf-import.js'],
   ['web/styles.css', 'styles.css'],
   ['src/changed-sentences.js', 'engine.js'],
 ];
+const pdfPackage = 'node_modules/pdfjs-dist/';
+const pdfAssets = [
+  ['LICENSE', 'LICENSE'],
+  ['build/pdf.min.mjs', 'pdf.min.mjs'],
+  ['build/pdf.worker.min.mjs', 'pdf.worker.min.mjs'],
+  ['cmaps/LICENSE', 'cmaps/LICENSE'],
+  ...[
+    'Adobe-Korea1-0',
+    'Adobe-Korea1-1',
+    'Adobe-Korea1-2',
+    'Adobe-Korea1-UCS2',
+    'KSC-EUC-H',
+    'KSC-EUC-V',
+    'KSC-H',
+    'KSC-Johab-H',
+    'KSC-Johab-V',
+    'KSC-V',
+    'KSCms-UHC-H',
+    'KSCms-UHC-HW-H',
+    'KSCms-UHC-HW-V',
+    'KSCms-UHC-V',
+    'KSCpc-EUC-H',
+    'KSCpc-EUC-V',
+    'UniKS-UCS2-H',
+    'UniKS-UCS2-V',
+    'UniKS-UTF16-H',
+    'UniKS-UTF16-V',
+    'UniKS-UTF32-H',
+    'UniKS-UTF32-V',
+    'UniKS-UTF8-H',
+    'UniKS-UTF8-V',
+  ].map((name) => [`cmaps/${name}.bcmap`, `cmaps/${name}.bcmap`]),
+];
+assets.push(...pdfAssets.map(([source, name]) => [pdfPackage + source, 'pdfjs/' + name]));
 const examples = JSON.parse(readFileSync(join(app, 'web/examples.json'), 'utf8'));
 if (!Array.isArray(examples) || !examples.length || examples.some((pair) =>
   !Array.isArray(pair) || pair.length !== 2 || pair.some((text) => typeof text !== 'string' || !text.trim())
@@ -22,6 +57,10 @@ if (!Array.isArray(examples) || !examples.length || examples.some((pair) =>
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output);
-for (const [source, name] of assets) copyFileSync(join(app, source), join(output, name));
+for (const [source, name] of assets) {
+  const destination = join(output, name);
+  mkdirSync(dirname(destination), { recursive: true });
+  copyFileSync(join(app, source), destination);
+}
 writeFileSync(join(output, 'examples.js'), 'export default ' + JSON.stringify(examples, null, 2) + ';\n');
 console.log('Static output: ' + [...assets.map(([, name]) => name), 'examples.js'].join(', '));

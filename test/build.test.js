@@ -6,16 +6,48 @@ import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
-const artifacts = ['app.js', 'engine.js', 'examples.js', 'index.html', 'styles.css'];
+const pdfAssets = [
+  'LICENSE', 'build/pdf.min.mjs', 'build/pdf.worker.min.mjs', 'cmaps/LICENSE',
+  'cmaps/Adobe-Korea1-0.bcmap',
+  'cmaps/Adobe-Korea1-1.bcmap',
+  'cmaps/Adobe-Korea1-2.bcmap',
+  'cmaps/Adobe-Korea1-UCS2.bcmap',
+  'cmaps/KSC-EUC-H.bcmap',
+  'cmaps/KSC-EUC-V.bcmap',
+  'cmaps/KSC-H.bcmap',
+  'cmaps/KSC-Johab-H.bcmap',
+  'cmaps/KSC-Johab-V.bcmap',
+  'cmaps/KSC-V.bcmap',
+  'cmaps/KSCms-UHC-H.bcmap',
+  'cmaps/KSCms-UHC-HW-H.bcmap',
+  'cmaps/KSCms-UHC-HW-V.bcmap',
+  'cmaps/KSCms-UHC-V.bcmap',
+  'cmaps/KSCpc-EUC-H.bcmap',
+  'cmaps/KSCpc-EUC-V.bcmap',
+  'cmaps/UniKS-UCS2-H.bcmap',
+  'cmaps/UniKS-UCS2-V.bcmap',
+  'cmaps/UniKS-UTF16-H.bcmap',
+  'cmaps/UniKS-UTF16-V.bcmap',
+  'cmaps/UniKS-UTF32-H.bcmap',
+  'cmaps/UniKS-UTF32-V.bcmap',
+  'cmaps/UniKS-UTF8-H.bcmap',
+  'cmaps/UniKS-UTF8-V.bcmap',
+];
+const artifacts = [
+  'app.js', 'engine.js', 'examples.js', 'index.html', 'pdf-import.js', 'styles.css',
+  ...pdfAssets.map((asset) => 'pdfjs/' + asset.replace(/^build\//, '')),
+].sort();
 
-test('builds the five declared artifacts from a standalone app snapshot', async () => {
+test('builds only the declared artifacts from a standalone app snapshot', async () => {
   const appDirectory = realpathSync(app);
   const snapshot = mkdtempSync(join(appDirectory, '.notice-app-build-'));
   try {
     const checkout = join(snapshot, 'app');
     const sources = [
       'amplify.yml', 'package.json', 'scripts/build.js', 'src/changed-sentences.js',
-      'web/app.js', 'web/index.html', 'web/styles.css', 'web/examples.json',
+      'web/app.js', 'web/index.html', 'web/styles.css', 'web/examples.json', 'web/pdf-import.js',
+      'package-lock.json', 'node_modules/pdfjs-dist/package.json',
+      ...pdfAssets.map((asset) => 'node_modules/pdfjs-dist/' + asset),
     ];
     for (const source of sources) {
       const destination = join(checkout, source);
@@ -35,7 +67,10 @@ test('builds the five declared artifacts from a standalone app snapshot', async 
     writeFileSync(retained, 'keep');
 
     execSync('npm run build', { cwd: checkout, stdio: 'pipe' });
-    assert.deepEqual(readdirSync(output).sort(), artifacts);
+    assert.deepEqual(
+      readdirSync(output, { recursive: true }).map((entry) => entry.replaceAll('\\', '/')).sort(),
+      [...artifacts, 'pdfjs', 'pdfjs/cmaps'].sort(),
+    );
     assert.equal(readFileSync(retained, 'utf8'), 'keep');
     assert.deepEqual(readFileSync(join(output, 'engine.js')), readFileSync(join(app, 'src/changed-sentences.js')));
     const engine = await import(pathToFileURL(join(output, 'engine.js')).href);

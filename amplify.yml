@@ -3,6 +3,7 @@ frontend:
   phases:
     build:
       commands:
+        - npm ci --omit=optional --ignore-scripts --no-audit --no-fund
         - npm run build
   artifacts:
     baseDirectory: dist
@@ -12,3 +13,32 @@ frontend:
       - app.js
       - engine.js
       - examples.js
+      - pdf-import.js
+      - pdfjs/LICENSE
+      - pdfjs/pdf.min.mjs
+      - pdfjs/pdf.worker.min.mjs
+      - pdfjs/cmaps/LICENSE
+      - pdfjs/cmaps/Adobe-Korea1-0.bcmap
+      - pdfjs/cmaps/Adobe-Korea1-1.bcmap
+      - pdfjs/cmaps/Adobe-Korea1-2.bcmap
+      - pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap
+      - pdfjs/cmaps/KSC-EUC-H.bcmap
+      - pdfjs/cmaps/KSC-EUC-V.bcmap
+      - pdfjs/cmaps/KSC-H.bcmap
+      - pdfjs/cmaps/KSC-Johab-H.bcmap
+      - pdfjs/cmaps/KSC-Johab-V.bcmap
+      - pdfjs/cmaps/KSC-V.bcmap
+      - pdfjs/cmaps/KSCms-UHC-H.bcmap
+      - pdfjs/cmaps/KSCms-UHC-HW-H.bcmap
+      - pdfjs/cmaps/KSCms-UHC-HW-V.bcmap
+      - pdfjs/cmaps/KSCms-UHC-V.bcmap
+      - pdfjs/cmaps/KSCpc-EUC-H.bcmap
+      - pdfjs/cmaps/KSCpc-EUC-V.bcmap
+      - pdfjs/cmaps/UniKS-UCS2-H.bcmap
+      - pdfjs/cmaps/UniKS-UCS2-V.bcmap
+      - pdfjs/cmaps/UniKS-UTF16-H.bcmap
+      - pdfjs/cmaps/UniKS-UTF16-V.bcmap
+      - pdfjs/cmaps/UniKS-UTF32-H.bcmap
+      - pdfjs/cmaps/UniKS-UTF32-V.bcmap
+      - pdfjs/cmaps/UniKS-UTF8-H.bcmap
+      - pdfjs/cmaps/UniKS-UTF8-V.bcmap

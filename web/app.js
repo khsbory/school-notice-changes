@@ -177,6 +177,54 @@ for (const [field, control] of Object.entries(controls)) {
   control.addEventListener('input', () => inputsChanged([field]));
 }
 
+const cancelPdfImport = {};
+for (const field of ['originalText', 'revisedText']) {
+  const control = controls[field];
+  const button = byId(field + '-pdf-button');
+  const picker = byId(field + '-pdf-file');
+  const announcement = byId(field + '-pdf-status');
+  let current;
+  const cancel = () => {
+    current?.abort();
+    current = undefined;
+    announcement.textContent = '';
+  };
+  cancelPdfImport[field] = cancel;
+  control.addEventListener('input', cancel);
+  button.addEventListener('click', () => {
+    cancel();
+    picker.click();
+  });
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    picker.value = '';
+    cancel();
+    if (!file) return;
+    recordInteraction();
+    const interaction = interactionVersion;
+    const initialFocus = document.activeElement;
+    const request = new AbortController();
+    current = request;
+    const priorText = control.value;
+    try {
+      const { readPdf } = await import('./pdf-import.js');
+      const { pages, text } = await readPdf(file, request.signal);
+      if (current !== request || control.value !== priorText) return;
+      control.value = text;
+      inputsChanged([field]);
+      announcement.textContent = `${pages}쪽에서 글자 ${text.length}자를 불러왔습니다`;
+    } catch {
+      if (current !== request || control.value !== priorText) return;
+      announcement.textContent = '이 PDF에서 글자를 읽지 못했습니다. 글을 복사해 붙여 넣어 주세요';
+      if (interaction === interactionVersion && document.activeElement === initialFocus &&
+          (initialFocus === button || initialFocus === control)) goTo(control);
+    } finally {
+      if (current === request) current = undefined;
+    }
+  });
+  button.disabled = false;
+}
+
 examples.forEach(([original, revised], index) => {
   const name = '예시 ' + (index + 1);
   const button = element('button', name);
@@ -184,6 +232,7 @@ examples.forEach(([original, revised], index) => {
   button.setAttribute('aria-label', name + ' 불러오기');
   button.addEventListener('click', () => {
     const values = { originalText: original, revisedText: revised };
+    for (const field of Object.keys(values)) cancelPdfImport[field]();
     const changed = Object.keys(values).filter((field) => controls[field].value !== values[field]);
     if (!changed.length) return;
     for (const field of changed) controls[field].value = values[field];
