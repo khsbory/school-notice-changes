@@ -1,4 +1,5 @@
 /src/changed-sentences.js text eol=lf
+/web/pdf-import.js text eol=lf
 /evaluator/dev-phase3.json text eol=lf
 /evaluator/dev-phase3.sha256 text eol=lf
 /fixtures/*.json -text
