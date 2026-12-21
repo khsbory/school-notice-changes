@@ -8,7 +8,7 @@
 
 ## 사용법과 접근성
 
-1. 원래 공지와 수정 공지를 평문으로 각각 붙여 넣습니다. 앱에 있는 합성 예제로도 시험할 수 있습니다.
+1. 원래 공지와 수정 공지를 평문으로 각각 붙여 넣거나, 각 칸 옆의 **PDF에서 불러오기**로 텍스트가 들어 있는 PDF를 선택합니다. 파일은 앱에 함께 제공되는 pdf.js가 브라우저 안에서 읽습니다. 스캔 이미지처럼 읽을 수 있는 텍스트가 없으면 붙여넣기 안내가 나옵니다. 앱에 있는 합성 예제로도 시험할 수 있습니다.
 2. 아이의 학년과 반을 고르고 **두 판 비교**를 누릅니다.
 3. 결과 제목과 건수를 확인합니다. **우리 아이 학년·반 변경**, **전교 공통 및 기타 변경** 순서입니다. 각 목록에서 각각 선택한 학년·반만 명시된 카드와 전교가 명시된 카드가 먼저 나오고, 같은 조건의 카드는 원문 순서를 유지합니다. 대상이 불명확하면 **대상이 적혀 있지 않음**으로 표시합니다.
 4. **다른 학년 변경 N개**는 Enter나 Space로 펼치거나 접습니다. 이름은 그대로이고, 펼침·접힘 상태는 브라우저가 전달합니다. 접힌 카드를 삭제하지 않습니다. **원문/수정본 근거 문장**으로 간 뒤 Tab을 눌러 **변경 카드로 돌아가기**를 선택하면 출발한 카드로 돌아옵니다. 다른 학년의 원래·수정 근거 영역은 별도 이름으로 구분됩니다.
@@ -42,9 +42,10 @@ After the official v4 evaluation, a Mac VoiceOver check uncovered a title-scope 
 
 ## 로컬 실행 · Run locally
 
-Node.js 22 이상 / Node.js 22 or later. No npm packages need to be installed.
+Node.js 22.13 이상(22.x) 또는 24 이상 권장 / Node.js 22.13+ on the 22.x line, or Node.js 24+, recommended. Install the pinned dependencies before building.
 
 ```sh
+npm ci --ignore-scripts
 npm test
 npm run eval:dev
 npm run eval:sealed
@@ -52,7 +53,9 @@ npm run build
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-[로컬 앱 열기 / Open the local app](http://127.0.0.1:8000/). `npm test`는 저장소 안의 자료만 사용하는 Node 테스트 295개를 실행합니다. `eval:dev`는 [N01–N12와 정답](fixtures/README.md), [별도 개발용 16쌍과 주석](evaluator/dev-phase3.json)을 사용합니다. `eval:sealed`는 입력과 엔진의 SHA-256을 확인하고, 한 문단 입력에서 [공식 v3 결과](evaluation/sealed/v3/RESULT_9d35564.md)와 [공식 v4 결과](evaluation/sealed/v4/RESULT_21b7b44.md)의 핵심 점수를 재현합니다. 개발 자료와 채점 자료는 앱에 포함하지 않고 `dist/`의 5개 파일만 배포합니다. / Only the five `dist/` files are hosted. [개발 증거 / Development evidence](agent-logs/development-evidence.md) · [MIT License](LICENSE)
+[로컬 앱 열기 / Open the local app](http://127.0.0.1:8000/). `npm test`는 Node 테스트 301개를 실행합니다. `eval:dev`는 [N01–N12와 정답](fixtures/README.md), [별도 개발용 16쌍과 주석](evaluator/dev-phase3.json)을 사용합니다. `eval:sealed`는 입력과 엔진의 SHA-256을 확인하고, 한 문단 입력에서 [공식 v3 결과](evaluation/sealed/v3/RESULT_9d35564.md)와 [공식 v4 결과](evaluation/sealed/v4/RESULT_21b7b44.md)의 핵심 점수를 재현합니다. 배포물에는 `dist/`의 정적 파일과 pdf.js 배포용 파일만 들어가며 개발·채점 자료는 포함하지 않습니다. / Only the static `dist/` output is hosted, including the bundled pdf.js assets. [개발 증거 / Development evidence](agent-logs/development-evidence.md) · [MIT License](LICENSE)
+
+공개 저장소의 첫 커밋과 첫 AWS Amplify 공개 배포는 모두 한국시간 2026년 12월 10일로, 미국 태평양시간 12월 7일 대회 개시 이후입니다.
 
 ## English
 
@@ -62,4 +65,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 **Design and privacy.** Deterministic sentence alignment and bounded Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
 
-**Reproduction and limits.** `npm test` runs all 295 Node tests with repository-local files. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations; `npm run eval:sealed` checks file digests and replays the v3 and v4 supervisor scoring rules at their respective engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver re-testing of the repair is pending. Only the synthetic development data and consumed v3/v4 evaluation material are included; private logs are excluded.
+**PDF import.** Each notice field has a **PDF에서 불러오기** (Import from PDF) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
+
+The public repository’s first commit and the first public AWS Amplify deployment both date to December 10, 2026 (KST), after the contest opened on December 7 (PST).
+
+**Reproduction and limits.** `npm test` runs 301 Node tests. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations; `npm run eval:sealed` checks file digests and replays the v3 and v4 supervisor scoring rules at their respective engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver re-testing of the repair is pending. Only the synthetic development data and consumed v3/v4 evaluation material are included; private logs are excluded.
