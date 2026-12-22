@@ -32,6 +32,8 @@
 
 **한계:** v3·v4의 안전 지표는 통과했지만 다른 공지에서도 빠짐이 없다는 뜻은 아닙니다. 대상이 애매하면 접지 않아 다른 학년 문장이 섞일 수 있습니다. v3 사후 집계는 비교당 수정 공지 6.75문장, 전체 변경 3.03문장, 표시 1.95카드, 관련 변경 1.32개였습니다. 단위가 다른 보조 수치이며 실제 청취 시간 절약을 측정한 것은 아닙니다. 공개 자료는 개발용 합성 공지와 이미 소진된 v3·v4로 한정하며, 원본 작업 로그는 포함하지 않습니다.
 
+학년 바로 뒤에 조사가 오지 않는 문장(예: ‘5학년 진로 체험은 …’)은 학년을 인식하지 못해 **전교 공통 및 기타 변경** 묶음에 표시될 수 있습니다. 이 경우 문장을 숨기지 않습니다. 이를 고치려던 규칙은 장소나 행사를 말하는 문장을 잘못 접어, 그 규칙을 빼고 출품본을 만들어 냈습니다.
+
 ## VoiceOver 점검 뒤 수정 · Post-evaluation accessibility repair
 
 공식 v4 평가(`21b7b44`) 뒤 실제 Mac VoiceOver 점검에서 제목·소제목 아래 변경이 학년별로 분류되지 않는 회귀와, 근거에서 돌아올 때의 잘못된 음성 안내를 발견했습니다. 수정 커밋 [`6e44c7f`](https://github.com/khsbory/school-notice-changes/commit/6e44c7f576cec12584cb891072d47ae396e4c650)은 제목 범위 상속을 복구하고, 돌아가기 버튼을 없애기 전에 원래 근거 링크로 초점을 옮깁니다. 수정 후 실제 VoiceOver 재점검은 별도입니다.
@@ -68,5 +70,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 **PDF import.** Each notice field has a **PDF에서 불러오기** (Import from PDF) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
 
 The public repository’s first commit and the first public AWS Amplify deployment both date to December 10, 2026 (KST), after the contest opened on December 7 (PST).
+
+**Audience limitation.** If a Korean particle does not immediately follow the grade (e.g., ‘5학년 진로 체험은 …’, “the Grade 5 career activity…”), the app may not recognize the grade and may show the sentence under schoolwide and other changes rather than hiding it. We left the proposed rule out of the submission build because it incorrectly collapsed some sentences about places or events.
 
 **Reproduction and limits.** `npm test` runs 301 Node tests. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations; `npm run eval:sealed` checks file digests and replays the v3 and v4 supervisor scoring rules at their respective engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver re-testing of the repair is pending. Only the synthetic development data and consumed v3/v4 evaluation material are included; private logs are excluded.
