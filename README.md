@@ -1,6 +1,45 @@
-# 다시 읽지 않는 가정통신문 · School Notice Changes
+# School Notice Changes · 다시 읽지 않는 가정통신문
 
-[English](#english)
+[한국어](#무엇을-돕나요)
+
+## English
+
+**Problem.** When a school revises a notice, a screen-reader user may have to reread both copies to find a changed time, location, or eligibility rule. This app places changed sentences side by side and prioritizes changes that name the selected grade or class. It does not decide what a family should do or replace the official notice.
+
+**Use and accessibility.** Paste original and revised notices as plain text, select the grade and class, and choose **Compare notices** (English) or **두 판 비교** (Korean). Results have headings and counts. Changes explicitly for the selected grade/class come first. In the English general group, mentions of the selected audience come before unscoped material and mentions of other audiences. Ties retain source order. Toggle the other-grades disclosure with Enter or Space. Its name stays the same; the browser exposes the expanded or collapsed state. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
+
+**Design and privacy.** Deterministic sentence alignment and bounded English and Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
+
+**PDF import.** Each notice field has an **Import from PDF** (PDF에서 불러오기) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
+
+The public repository’s first commit and the first public AWS Amplify deployment both date to December 10, 2026 (KST), after the contest opened on December 7 (PST).
+
+**Audience limitation.** If a Korean particle does not immediately follow the grade (e.g., ‘5학년 진로 체험은 …’, “the Grade 5 career activity…”), the app may not recognize the grade and may show the sentence under schoolwide and other changes rather than hiding it. We left the proposed rule out of the submission build because it incorrectly collapsed some sentences about places or events.
+
+**Reproduction and limits (Korean history).** `npm test` runs the Node suite. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations. The Korean v3 and v4 results from `npm run eval:sealed` use their original engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. The replay archives exclude private authoring logs.
+
+
+### English edition
+
+The interface supports English and Korean. Set `?lang=en` or `?lang=ko`, or use the language link. Without an override, Korean browser locales select Korean and other locales select English. The notice text determines the parsing rules independently of the interface. English notices support grade declarations from Kindergarten through Grade 6, numbered class declarations, inherited audience headings, and conditional sentence labels. Ambiguous audiences remain visible. The English synthetic field-trip example demonstrates grade-specific, schoolwide, and collapsed other-grade changes.
+
+The English development suite uses synthetic pairs in `fixtures/english-development.json` and focused tests in `test/english-phase2.test.js`. Sealed scores v1–v4 were measured on Korean notices (봉인 수치 v1~v4는 한국어로 잰 값입니다). The following English results are from separate, frozen sets, not a rerun after tuning on the same questions.
+
+| English sealed evaluation | Pairs | Critical misses | Default recall | Relevant first card | Irrelevant changes per selection | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [A (`fcc060f`)](evaluation/sealed/en/RESULT_A_fcc060f.md) | 28 | 8/307 | 497/505 (98.4%) | 234/260 (90.0%) | 463/336 (1.38) | Failed |
+| [B (`5adff53`)](evaluation/sealed/en/RESULT_B_5adff53.md) | 28 | 0/275 | 530/530 (100%) | 230/247 (93.1%) | 508/336 (1.51) | Passed the preset English gates |
+| [C (`c9ccbea`)](evaluation/sealed/en/RESULT_C_c9ccbea.md) | 28 | 0/290 | 547/547 (100%) | 225/241 (93.4%) | 451/336 (1.34) | Passed the original gates and the new heading checks |
+
+The recall and miss totals count labeled changes paired with grade/class selections, not notices or people. The irrelevance metric is reported but is not an English release gate; 1.51 remains above the earlier 0.5 Korean target. Neon and DeepSeek wrote the synthetic pairs in separate sessions that were not given the app code. Both models had advised on the English rules beforehand, and before round C a separate DeepSeek advisory session had read and run them. The two new DeepSeek sessions that wrote C received no rule files and made no tool calls. No real school notices or parent research were used in this evaluation.
+
+In A, a schoolwide change could be folded under an unrelated grade when a clock abbreviation obscured a sentence boundary. B leaves structurally ambiguous text visible. After B passed, an AI agent ran the app with VoiceOver on a Mac. The supervising agent reviewed the speech log and found a misleading zero in the first heading. A follow-up audit found it in 105 of 111 B selections with grade/class-specific changes. C tests the revised heading: 140/140 first-group cards named the selected grade or class in the text or its notice heading, and 0/336 selections showed `(0)` or a categorical absence claim. In 102/136 selections with a grade/class-specific change, the first group contained at least one such change. The first group is not exhaustive; check the other visible changes too.
+
+`npm run eval:sealed` prints the unchanged Korean v3/v4 JSON record first, then English A/B/C. Use `npm run eval:sealed -- --ko-only` for Korean only, or `node evaluation/sealed/en/run.mjs` for English only. The [English reproduction archive](evaluation/sealed/en/README.md) pins all three engines and replays C's heading scorer on the original browser capture. None of these evaluation files is shipped in `dist/`.
+
+The English rules are bounded. A room or teacher name alone cannot establish a grade. Unrecognized or ambiguous audience wording is kept visible. Sentence boundaries and conditional language use heuristics. Mixed-language notices containing Hangul use the Korean rules.
+
+Browser checks use `test/browser_ui.py`, including the bilingual reading order, keyboard navigation, and offline axe audits. These are not VoiceOver measurements. On `5adff53`, before the heading fix, the AI agent’s English VoiceOver check found a relevant first card and successful evidence-link return in 6/6 synthetic pairs each. Five of the six produced the misleading zero heading. This does not measure listening time.
 
 ## 무엇을 돕나요?
 
@@ -58,42 +97,3 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 [로컬 앱 열기 / Open the local app](http://127.0.0.1:8000/). `npm test`는 Node 시험을 실행합니다. `eval:dev`는 [N01–N12와 정답](fixtures/README.md), [별도 개발용 16쌍과 주석](evaluator/dev-phase3.json)을 사용합니다. `eval:sealed`는 입력과 엔진의 SHA-256을 확인하고, 한 문단 입력에서 [공식 v3 결과](evaluation/sealed/v3/RESULT_9d35564.md)와 [공식 v4 결과](evaluation/sealed/v4/RESULT_21b7b44.md)의 핵심 점수를 재현합니다. 배포물에는 `dist/`의 정적 파일과 pdf.js 배포용 파일만 들어가며 개발·채점 자료는 포함하지 않습니다. / Only the static `dist/` output is hosted, including the bundled pdf.js assets. [개발 증거 / Development evidence](agent-logs/development-evidence.md) · [MIT License](LICENSE)
 
 공개 저장소의 첫 커밋과 첫 AWS Amplify 공개 배포는 모두 한국시간 2026년 12월 10일로, 미국 태평양시간 12월 7일 대회 개시 이후입니다.
-
-## English
-
-**Problem.** When a school revises a notice, a screen-reader user may have to reread both copies to find a changed time, location, or eligibility rule. This app places changed sentences side by side and prioritizes changes that name the selected grade or class. It does not decide what a family should do or replace the official notice.
-
-**Use and accessibility.** Paste original and revised notices as plain text, select the grade and class, and choose **Compare notices** (English) or **두 판 비교** (Korean). Results have headings and counts. Changes explicitly for the selected grade/class come first. In the English general group, mentions of the selected audience come before unscoped material and mentions of other audiences. Ties retain source order. Toggle the other-grades disclosure with Enter or Space. Its name stays the same; the browser exposes the expanded or collapsed state. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
-
-**Design and privacy.** Deterministic sentence alignment and bounded English and Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
-
-**PDF import.** Each notice field has an **Import from PDF** (PDF에서 불러오기) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
-
-The public repository’s first commit and the first public AWS Amplify deployment both date to December 10, 2026 (KST), after the contest opened on December 7 (PST).
-
-**Audience limitation.** If a Korean particle does not immediately follow the grade (e.g., ‘5학년 진로 체험은 …’, “the Grade 5 career activity…”), the app may not recognize the grade and may show the sentence under schoolwide and other changes rather than hiding it. We left the proposed rule out of the submission build because it incorrectly collapsed some sentences about places or events.
-
-**Reproduction and limits (Korean history).** `npm test` runs the Node suite. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations. The Korean v3 and v4 results from `npm run eval:sealed` use their original engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. The replay archives exclude private authoring logs.
-
-
-### English edition
-
-The interface supports English and Korean. Set `?lang=en` or `?lang=ko`, or use the language link. Without an override, Korean browser locales select Korean and other locales select English. The notice text determines the parsing rules independently of the interface. English notices support grade declarations from Kindergarten through Grade 6, numbered class declarations, inherited audience headings, and conditional sentence labels. Ambiguous audiences remain visible. The English synthetic field-trip example demonstrates grade-specific, schoolwide, and collapsed other-grade changes.
-
-The English development suite uses synthetic pairs in `fixtures/english-development.json` and focused tests in `test/english-phase2.test.js`. Sealed scores v1–v4 were measured on Korean notices (봉인 수치 v1~v4는 한국어로 잰 값입니다). The following English results are from separate, frozen sets, not a rerun after tuning on the same questions.
-
-| English sealed evaluation | Pairs | Critical misses | Default recall | Relevant first card | Irrelevant changes per selection | Verdict |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [A (`fcc060f`)](evaluation/sealed/en/RESULT_A_fcc060f.md) | 28 | 8/307 | 497/505 (98.4%) | 234/260 (90.0%) | 463/336 (1.38) | Failed |
-| [B (`5adff53`)](evaluation/sealed/en/RESULT_B_5adff53.md) | 28 | 0/275 | 530/530 (100%) | 230/247 (93.1%) | 508/336 (1.51) | Passed the preset English gates |
-| [C (`c9ccbea`)](evaluation/sealed/en/RESULT_C_c9ccbea.md) | 28 | 0/290 | 547/547 (100%) | 225/241 (93.4%) | 451/336 (1.34) | Passed the original gates and the new heading checks |
-
-The recall and miss totals count labeled changes paired with grade/class selections, not notices or people. The irrelevance metric is reported but is not an English release gate; 1.51 remains above the earlier 0.5 Korean target. Neon and DeepSeek wrote the synthetic pairs in separate sessions that were not given the app code. Both models had advised on the English rules beforehand, and before round C a separate DeepSeek advisory session had read and run them. The two new DeepSeek sessions that wrote C received no rule files and made no tool calls. No real school notices or parent research were used in this evaluation.
-
-In A, a schoolwide change could be folded under an unrelated grade when a clock abbreviation obscured a sentence boundary. B leaves structurally ambiguous text visible. After B passed, an AI agent ran the app with VoiceOver on a Mac. The supervising agent reviewed the speech log and found a misleading zero in the first heading. A follow-up audit found it in 105 of 111 B selections with grade/class-specific changes. C tests the revised heading: 140/140 first-group cards named the selected grade or class in the text or its notice heading, and 0/336 selections showed `(0)` or a categorical absence claim. In 102/136 selections with a grade/class-specific change, the first group contained at least one such change. The first group is not exhaustive; check the other visible changes too.
-
-`npm run eval:sealed` prints the unchanged Korean v3/v4 JSON record first, then English A/B/C. Use `npm run eval:sealed -- --ko-only` for Korean only, or `node evaluation/sealed/en/run.mjs` for English only. The [English reproduction archive](evaluation/sealed/en/README.md) pins all three engines and replays C's heading scorer on the original browser capture. None of these evaluation files is shipped in `dist/`.
-
-The English rules are bounded. A room or teacher name alone cannot establish a grade. Unrecognized or ambiguous audience wording is kept visible. Sentence boundaries and conditional language use heuristics. Mixed-language notices containing Hangul use the Korean rules.
-
-Browser checks use `test/browser_ui.py`, including the bilingual reading order, keyboard navigation, and offline axe audits. These are not VoiceOver measurements. On `5adff53`, before the heading fix, the AI agent’s English VoiceOver check found a relevant first card and successful evidence-link return in 6/6 synthetic pairs each. Five of the six produced the misleading zero heading. This does not measure listening time.
