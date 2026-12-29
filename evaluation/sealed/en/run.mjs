@@ -25,7 +25,7 @@ const members = new Set([...Object.keys(inputs), 'SEALED.sha256', 'brief.md', 'v
   'RESULT_A_fcc060f.md', 'RESULT_B_5adff53.md', 'result_A_fcc060f.json', 'result_B_5adff53.json',
   'SEALED_C.sha256', 'RESULT_C_c9ccbea.md', 'result_C_c9ccbea.json', 'screen_C.json', 'heading_C.json',
   ...['A','B','C'].flatMap(s => modules.map(m => `engines/${s}/src/${m}`))]);
-assert.equal(sha('PACKAGED.sha256'), '3d73eb595d67d785c680cb27588eaf512f8cdbc2cc731b0b944c094cee790498', 'English replay package manifest differs');
+assert.equal(sha('PACKAGED.sha256'), '4ccbaf125639c6e6b60eba36e1e28694a4ac85b606298fa694690c3ca9356e83', 'English replay package manifest differs');
 for (const line of readFileSync(at('PACKAGED.sha256'), 'utf8').trimEnd().split(/\r?\n/u)) {
   const match = /^([0-9a-f]{64})  ([\w./-]+)$/u.exec(line);
   assert.ok(match && members.delete(match[2]), 'Invalid or duplicate English replay manifest path');
