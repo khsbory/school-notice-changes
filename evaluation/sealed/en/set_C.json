@@ -1,0 +1,2387 @@
+{
+ "pairs": [
+  {
+   "id": "NC1_01",
+   "original": [
+    "Update on 2nd grade spelling homework",
+    "Dear families, we are sharing a quick reminder about our weekly spelling routine for Room 1 and Room 2.",
+    "Students should write each spelling word in a blue spiral notebook at home from Monday through Thursday.",
+    "Students in Room 1 must turn in their folders to Ms. R. by 8:30 a.m. on Friday unless they were absent on Thursday.",
+    "Extra practice sheets are always available on the shelf outside the Grade 4 classroom door.",
+    "Please email the main office before 3:00 p.m. if your child needs a printed word list."
+   ],
+   "revised": [
+    "Update on 2nd grade spelling homework",
+    "Dear families, we are sharing a quick reminder about our weekly spelling routine for Room 1 and Room 2.",
+    "Students should write each spelling word on the yellow weekly worksheet at home from Monday through Thursday.",
+    "Students in Room 1 must turn in their folders to Ms. R. by 9:00 a.m. on Friday unless they were absent on Thursday.",
+    "A parent or guardian should sign the bottom of the page before the homework is returned.",
+    "Extra practice sheets are always available on the shelf outside the Grade 4 classroom door.",
+    "Please email the main office before 3:00 p.m. if your child needs a printed word list."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Changed homework format from blue spiral notebook to yellow weekly worksheet for 2nd grade"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": [
+       1
+      ]
+     },
+     "kind": "time",
+     "note": "Moved Room 1 Friday folder turn-in deadline from 8:30 a.m. to 9:00 a.m. (unless absent Thursday)"
+    },
+    {
+     "original_idx": [],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "added",
+     "note": "Added requirement for a parent or guardian signature on 2nd grade homework"
+    }
+   ]
+  },
+  {
+   "id": "NC1_02",
+   "original": [
+    "Playground Repairs Notice",
+    "Crews will begin resurfacing the main playground on Monday, April 14, weather permitting.",
+    "The swings and climbing structures will stay closed until the surface is fully inspected.",
+    "During the repairs, K-5 recess will move to the blacktop behind the Grade 6 wing.",
+    "Staff members will be stationed near the cones to guide children safely between areas.",
+    "Grade 6 Information",
+    "Students will have lunch recess from 12:15 p.m. to 12:40 p.m. on the upper soccer field.",
+    "Please remind your child to wear athletic shoes since Ms. K. will lead field games there."
+   ],
+   "revised": [
+    "Playground Repairs Notice",
+    "Crews will begin resurfacing the main playground on Wednesday, April 16, weather permitting.",
+    "The swings and climbing structures will stay closed until the surface is fully inspected.",
+    "During the repairs, K-5 recess will move to the grassy courtyard beside the Grade 6 wing.",
+    "Staff members will be stationed near the cones to guide children safely between areas.",
+    "Grade 6 Information",
+    "Students will have lunch recess from 12:30 p.m. to 12:55 p.m. on the upper soccer field.",
+    "Please remind your child to wear athletic shoes since Ms. K. will lead field games there."
+   ],
+   "original_headings": [
+    0,
+    5
+   ],
+   "revised_headings": [
+    0,
+    5
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "Moved playground resurfacing start date from April 14 to April 16, weather permitting"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Changed K-5 temporary recess location to the grassy courtyard beside the Grade 6 wing"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [
+      6
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Shifted Grade 6 lunch recess from 12:15-12:40 p.m. to 12:30-12:55 p.m."
+    }
+   ]
+  },
+  {
+   "id": "NC1_03",
+   "original": [
+    "Spring School Play Schedule",
+    "Our annual spring play will take place on Friday evening in the auditorium.",
+    "Because the 6th grade assembly runs until 1:00 p.m., Grade 2 will hold Thursday dress rehearsal on the auditorium stage.",
+    "For Friday's performance, second graders should wear white shirts, while Grade 4 students should wear blue vests.",
+    "Students in Mrs. L.'s class should arrive backstage at 5:30 p.m. to check in with Ms. D.",
+    "Doors open at 6:00 p.m. for families, and all students will walk onto the stage together for the closing song.",
+    "Please send a note to the front desk by 10:00 a.m. on Thursday if your child cannot attend."
+   ],
+   "revised": [
+    "Spring School Play Schedule",
+    "Our annual spring play will take place on Friday evening in the auditorium.",
+    "Because the 6th grade assembly runs until 1:00 p.m., Grade 2 will hold Thursday dress rehearsal in the music room.",
+    "For Friday's performance, second graders should wear white shirts, while Grade 4 students should wear green vests.",
+    "Students in Mrs. L.'s class should arrive backstage at 5:15 p.m. to check in with Ms. D.",
+    "Doors open at 6:00 p.m. for families.",
+    "All students will walk onto the stage together for the closing song.",
+    "Please send a note to the front desk by 10:00 a.m. on Thursday if your child cannot attend."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Moved Grade 2 Thursday dress rehearsal from the auditorium stage to the music room"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Changed Grade 4 vest color from blue to green; second graders' attire is unchanged"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Moved backstage arrival time for Mrs. L.'s class from 5:30 p.m. to 5:15 p.m."
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [
+      5,
+      6
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "split",
+     "note": "Split the doors-open and closing-song sentence into two separate sentences"
+    }
+   ]
+  },
+  {
+   "id": "NC1_04",
+   "original": [
+    "Fall Bus Safety Drill",
+    "Our school will practice emergency bus evacuation procedures on Tuesday morning.",
+    "All grades will gather in the east parking lot for the demonstration, or in the gymnasium if it rains.",
+    "Grades 3-4 will practice exiting through the rear door with Mr. B. first.",
+    "Grade 5 Class 2 is scheduled to board bus number four at 9:45 a.m.",
+    "Students who walk to school should bring a light jacket for the outdoor waiting period.",
+    "Afternoon dismissal buses will run on their normal 3:10 p.m. schedule.",
+    "Please contact Ms. P. in the main office if you have questions about transportation safety."
+   ],
+   "revised": [
+    "Fall Bus Safety Drill",
+    "Our school will practice emergency bus evacuation procedures on Tuesday morning.",
+    "All grades will gather in the front bus loop for the demonstration, or in the cafeteria if it rains.",
+    "Grades 2 and 5 will practice exiting through the rear door with Mr. B. first.",
+    "Grade 5 Class 2 is scheduled to board bus number four at 10:15 a.m.",
+    "Afternoon dismissal buses will run on their normal 3:10 p.m. schedule.",
+    "Please contact Ms. P. in the main office if you have questions about transportation safety."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Changed gathering spot to front bus loop and rain backup to cafeteria"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "audience",
+     "note": "Changed first rear-door practice group from Grades 3-4 to Grades 2 and 5"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       5
+      ],
+      "classes": [
+       2
+      ]
+     },
+     "kind": "time",
+     "note": "Moved Grade 5 Class 2 boarding time from 9:45 a.m. to 10:15 a.m."
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "removed",
+     "note": "Removed the light jacket reminder for students who walk to school"
+    }
+   ]
+  },
+  {
+   "id": "NC1_05",
+   "original": [
+    "Dear families, our annual autumn food drive supports neighborhood pantries across our community.",
+    "All students may bring nonperishable food donations to school through Friday, November 14.",
+    "We are asking K-5 families to focus on canned soup and boxed pasta this week.",
+    "Grade 2 collection bins are located beside the Grade 3 hallway bulletin board.",
+    "Grade 2 helpers will sort the donated items with Ms. H. at 2:00 p.m. on Thursday.",
+    "Please check expiration dates carefully and avoid sending glass jars.",
+    "Volunteers may drop off extra grocery bags at the front office between 8:00 a.m. and 3:30 p.m."
+   ],
+   "revised": [
+    "Dear families, our annual autumn food drive supports neighborhood pantries across our community.",
+    "All students may bring nonperishable food donations to school through Tuesday, November 18.",
+    "We are asking K-5 families to focus on canned beans and peanut butter this week.",
+    "Grade 2 collection bins are located beside the Grade 3 hallway bulletin board, and Grade 2 helpers will sort the donated items with Ms. H. at 2:00 p.m. on Thursday.",
+    "Please check expiration dates carefully and avoid sending glass jars.",
+    "Volunteers may drop off extra grocery bags at the front office between 8:00 a.m. and 3:30 p.m."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "Extended food drive deadline from November 14 to November 18"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Changed requested K-5 items from canned soup and boxed pasta to canned beans and peanut butter"
+    },
+    {
+     "original_idx": [
+      3,
+      4
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "merge",
+     "note": "Merged the two Grade 2 bin location and sorting sentences into one"
+    }
+   ]
+  },
+  {
+   "id": "NC1_06",
+   "original": [
+    "Winter Reading Challenge",
+    "Our winter reading challenge starts on Monday, January 12 for all grades.",
+    "Every child will receive a bookmark and a reading log from the school library.",
+    "Unlike last month's Grade 1 book swap, students in Grades 3-4 will track reading minutes rather than book titles.",
+    "Reading logs must be turned in to Ms. W. in the library by 3:00 p.m. each Friday.",
+    "Families are encouraged to read together for at least twenty minutes each evening.",
+    "Classes that reach their reading goal will celebrate with an extra library story session."
+   ],
+   "revised": [
+    "Winter Reading Challenge",
+    "The winter reading challenge begins for all grades on Monday, January 12.",
+    "Every child will receive a bookmark and a reading log from the school library.",
+    "In contrast to last month's Grade 1 book swap, Grades 3-4 students will log minutes read instead of book titles.",
+    "Reading logs must be turned in to Ms. W. in the library by 3:00 p.m. each Friday.",
+    "We encourage families to spend at least twenty minutes reading together every evening.",
+    "Classes that reach their reading goal will celebrate with an extra library story session."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Rephrased start-date announcement without changing any details"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Rephrased Grades 3-4 minute-tracking instruction with the same meaning"
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Reworded family evening reading encouragement from passive to active voice"
+    }
+   ]
+  },
+  {
+   "id": "NC1_07",
+   "original": [
+    "Family STEM Night Invitation",
+    "Join us for hands-on science and engineering activities on Thursday, March 6 from 6:00 p.m. to 7:30 p.m.",
+    "All students must attend with a parent or guardian for the entire evening.",
+    "Grade 1 families will check in beside the Grade 5 poster tables in the cafeteria.",
+    "Students in Grades 2 and 5 should bring an empty cereal box for the bridge-building station.",
+    "Sign-up sheets for volunteer helpers are due to Ms. C. by 9:00 a.m. on Tuesday.",
+    "Light snacks and water will be provided near the main entrance."
+   ],
+   "revised": [
+    "Family STEM Night Invitation",
+    "Join us for hands-on science and engineering activities on Thursday, March 13 from 6:00 p.m. to 7:30 p.m.",
+    "All students must attend with a parent or guardian for the entire evening.",
+    "Grade 1 families will check in beside the Grade 5 poster tables in the library.",
+    "Students in Grades 2 and 5 should bring two paper towel tubes for the bridge-building station.",
+    "Sign-up sheets for volunteer helpers are due to Ms. C. by 9:00 a.m. on Tuesday.",
+    "Light snacks and water will be provided near the main entrance."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "Moved Family STEM Night from Thursday, March 6 to Thursday, March 13"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Moved Grade 1 check-in from the cafeteria to the library"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       2,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Changed requested item for Grades 2 and 5 from an empty cereal box to two paper towel tubes"
+    }
+   ]
+  },
+  {
+   "id": "NC2_01",
+   "original": [
+    "End-of-Term Locker Cleanout",
+    "Students will clear out their hall lockers before the winter break begins.",
+    "Grades 3-4 will complete their locker cleanout on Wednesday, December 16.",
+    "Grade 2 families should send a paper grocery bag for loose notebooks and art projects.",
+    "Any unclaimed jackets or lunchboxes left after 2:30 p.m. on Friday will be placed in the lost and found by Ms. Patel.",
+    "Grade 6 Information",
+    "Lock combinations will be collected during homeroom at 8:30 a.m. on Friday.",
+    "Students who need an extra trash bag may pick one up from the science supply cart."
+   ],
+   "revised": [
+    "End-of-Term Locker Cleanout",
+    "Students will clear out their hall lockers before the winter break begins.",
+    "Grades 3-4 will complete their locker cleanout on Thursday, December 17.",
+    "Grade 2 families should send a sturdy reusable tote bag for loose notebooks and art projects.",
+    "Any unclaimed jackets or lunchboxes left after 2:30 p.m. on Friday will be placed in the lost and found by Ms. Patel.",
+    "Grade 6 Information",
+    "Lock combinations will be collected during homeroom at 9:15 a.m. on Friday."
+   ],
+   "original_headings": [
+    0,
+    5
+   ],
+   "revised_headings": [
+    0,
+    5
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "Locker cleanout date moved from Dec. 16 to Dec. 17"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Requested bag changed from paper grocery bag to reusable tote bag"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [
+      6
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Lock combination collection moved from 8:30 a.m. to 9:15 a.m."
+    },
+    {
+     "original_idx": [
+      7
+     ],
+     "revised_idx": [],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "removed",
+     "note": "Removed note about extra trash bags from the science supply cart"
+    }
+   ]
+  },
+  {
+   "id": "NC2_02",
+   "original": [
+    "Spring Choir Rehearsal Update",
+    "Thank you for supporting our student singers as they prepare for the May concert.",
+    "Grades 2 and 5 will rehearse with Mr. Brooks on Tuesdays from 3:15 p.m. to 4:00 p.m.",
+    "Grade 5 Class 2 will meet in the music room on Thursday afternoon for a brief vocal warm-up.",
+    "Please pack a labeled water bottle for every rehearsal.",
+    "Families should pick up singers at the south gym entrance promptly after practice.",
+    "Contact Ms. Rivera if your child will miss a rehearsal."
+   ],
+   "revised": [
+    "Spring Choir Rehearsal Update",
+    "Thank you for supporting our student singers as they prepare for the May concert.",
+    "Grades 2 and 5 will rehearse with Mr. Brooks on Tuesdays from 3:30 p.m. to 4:15 p.m.",
+    "Grade 5 Class 2 will meet in the auditorium on Thursday afternoon for a brief vocal warm-up.",
+    "Please pack a labeled water bottle for every rehearsal, and pick up singers at the south gym entrance promptly after practice.",
+    "Contact Ms. Rivera if your child will miss a rehearsal."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       2,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Tuesday rehearsal shifted from 3:15-4:00 p.m. to 3:30-4:15 p.m."
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       5
+      ],
+      "classes": [
+       2
+      ]
+     },
+     "kind": "place",
+     "note": "Warm-up location moved from the music room to the auditorium"
+    },
+    {
+     "original_idx": [
+      4,
+      5
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "merge",
+     "note": "Merged water bottle reminder and pickup location into one sentence"
+    }
+   ]
+  },
+  {
+   "id": "NC2_03",
+   "original": [
+    "Our spring walking school bus routes will begin next Monday morning with parent volunteers leading each group.",
+    "During morning drop-off, second graders should gather near the 5th grade wing gate if it rains.",
+    "Students in Mrs. L.'s class will join the Maple Street walking group at 7:40 a.m.",
+    "All walkers arrive on campus by 8:05 a.m. in time for morning announcements.",
+    "Please make sure your child wears bright reflective wristbands on foggy mornings.",
+    "Email Mr. Grant before Friday if you would like to volunteer as a route leader."
+   ],
+   "revised": [
+    "Our spring walking school bus routes will begin next Monday morning with parent volunteers leading each group.",
+    "During morning drop-off, second graders should gather inside the 5th grade wing lobby if it rains.",
+    "Students in Mrs. L.'s class will join the Maple Street walking group at 7:50 a.m.",
+    "All walkers arrive on campus by 8:05 a.m. in time for morning announcements.",
+    "Please make sure your child wears a reflective safety vest on foggy mornings.",
+    "Email Mr. Grant before Friday if you would like to volunteer as a route leader."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Rainy-day meeting spot changed from 5th grade wing gate to lobby"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Maple Street group time for Mrs. L.'s class moved from 7:40 a.m. to 7:50 a.m."
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Foggy-morning gear changed from reflective wristbands to a reflective safety vest"
+    }
+   ]
+  },
+  {
+   "id": "NC2_04",
+   "original": [
+    "Annual Student Health Forms",
+    "Ms. Cho, our school nurse, is collecting updated medical records ahead of the fall semester.",
+    "2nd grade families must return dental screening forms by May 8, while 5th grade families must return vision screening forms by May 14.",
+    "Completed envelopes may be placed in the locked box outside the 3rd grade hallway until 3:00 p.m. each day.",
+    "Blank copies of every form are available in the main office and on the family portal.",
+    "Please call the health office if you need help locating your child's immunization dates."
+   ],
+   "revised": [
+    "Annual Student Health Forms",
+    "Ms. Cho, our school nurse, is collecting updated medical records ahead of the fall semester.",
+    "2nd grade families must return dental screening forms by May 12, while 5th grade families must return vision screening forms by May 14.",
+    "Completed envelopes may be placed in the locked box outside the 3rd grade hallway until 3:30 p.m. each day.",
+    "Blank copies of every form are available in the main office and on the family portal.",
+    "All students who keep prescription inhalers or epinephrine auto-injectors at school also need a signed medication plan.",
+    "Please call the health office if you need help locating your child's immunization dates."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "2nd grade dental form deadline extended from May 8 to May 12"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Drop-off box cutoff extended from 3:00 p.m. to 3:30 p.m."
+    },
+    {
+     "original_idx": [],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "added",
+     "note": "Added requirement for signed medication plans for inhalers or auto-injectors"
+    }
+   ]
+  },
+  {
+   "id": "NC2_05",
+   "original": [
+    "Friday Pajama Day Reminder",
+    "Our student council is hosting a cozy Pajama Day this Friday to celebrate meeting our reading goal.",
+    "K-5 students are invited to wear school-appropriate pajamas throughout the day.",
+    "During the celebration, all students may keep their slippers on after the 1st grade assembly ends at 10:15 a.m.",
+    "For safety on the playground, children still need sneakers or closed-toe shoes for recess and gym.",
+    "Small stuffed animals that fit inside a backpack may come along for silent reading time.",
+    "Reach out to Ms. Gomez if you have any questions about spirit day guidelines."
+   ],
+   "revised": [
+    "Friday Pajama Day Reminder",
+    "Our student council is hosting a cozy Pajama Day this Friday to celebrate meeting our reading goal.",
+    "Students in K-5 are welcome to come dressed in school-appropriate pajamas for the day.",
+    "During the celebration, all students are permitted to keep their slippers on once the 1st grade assembly wraps up at 10:15 a.m.",
+    "For safety on the playground, children still need sneakers or closed-toe shoes for recess and gym.",
+    "Kids may bring a small stuffed animal for silent reading time as long as it fits inside a backpack.",
+    "Reach out to Ms. Gomez if you have any questions about spirit day guidelines."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Rephrased K-5 pajama invitation with no change in meaning"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Reworded slipper rule after the 1st grade assembly"
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "Rephrased stuffed animal guideline with same backpack rule"
+    }
+   ]
+  },
+  {
+   "id": "NC2_06",
+   "original": [
+    "Dear Grade 3 families, please review these updates for next week's outdoor classroom sessions.",
+    "Our creekside nature observation lesson has moved to Tuesday, April 21.",
+    "Students should bring a clipboard and pencil pouch unless they already keep one in their classroom cubby.",
+    "Sessions run from 1:00 p.m. to 2:15 p.m. behind the garden pavilion with Ms. Alvarez.",
+    "Please apply sunscreen at home before school, and label all reusable water bottles with your child's name.",
+    "Parent helpers should check in at the front desk ten minutes before the lesson starts."
+   ],
+   "revised": [
+    "Dear Grade 3 families, please review these updates for next week's outdoor classroom sessions.",
+    "Our creekside nature observation lesson has moved to Thursday, April 23.",
+    "Students should bring a clipboard and spiral notebook unless they already keep one in their classroom cubby.",
+    "Sessions run from 1:00 p.m. to 2:15 p.m. behind the garden pavilion with Ms. Alvarez.",
+    "Please apply sunscreen at home before school.",
+    "Be sure to label all reusable water bottles with your child's name.",
+    "Parent helpers should check in at the front desk ten minutes before the lesson starts."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       3
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "Outdoor lesson date moved from April 21 to April 23"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       3
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "Required supply changed from pencil pouch to spiral notebook"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4,
+      5
+     ],
+     "audience": {
+      "grades": [
+       3
+      ],
+      "classes": "all"
+     },
+     "kind": "split",
+     "note": "Split sunscreen and water bottle instructions into two sentences"
+    }
+   ]
+  },
+  {
+   "id": "NC2_07",
+   "original": [
+    "End-of-Year Family Picnic",
+    "Students in all grades will gather on the west soccer field from 11:30 a.m. to 1:30 p.m. on June 5, weather permitting.",
+    "Families are invited to bring picnic blankets, lawn chairs, and lunch for their own household.",
+    "Grade 1 classes will visit the popsicle cart first before lawn games open.",
+    "Families in Grade 4, Room 1 are asked to bring extra paper napkins for their class table.",
+    "If storms move in, picnic tables will be set up inside the cafeteria instead.",
+    "Please let Mr. Chen know by June 1 if you can help stack chairs after the picnic."
+   ],
+   "revised": [
+    "End-of-Year Family Picnic",
+    "Students in all grades will gather on the shaded north lawn from 11:30 a.m. to 1:30 p.m. on June 5, weather permitting.",
+    "Families are invited to bring picnic blankets, lawn chairs, and lunch for their own household.",
+    "Grade 2 classes will visit the popsicle cart first before lawn games open.",
+    "Families in Grade 4, Room 1 are asked to bring extra wet wipes for their class table.",
+    "If storms move in, picnic tables will be set up inside the cafeteria instead.",
+    "Please let Mr. Chen know by June 1 if you can help stack chairs after the picnic."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "Picnic location changed from west soccer field to shaded north lawn"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "audience",
+     "note": "First turn at the popsicle cart changed from Grade 1 to Grade 2"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       4
+      ],
+      "classes": [
+       1
+      ]
+     },
+     "kind": "item",
+     "note": "Requested item for Grade 4 Room 1 changed from paper napkins to wet wipes"
+    }
+   ]
+  },
+  {
+   "id": "DC1_01",
+   "original": [
+    "Spelling Homework",
+    "Second graders will bring home a new spelling list every Monday.",
+    "Please help your child practice the words for ten minutes each night.",
+    "Second graders will take the weekly spelling test on Friday at 9:00 a.m.",
+    "If your child is absent on Friday, the make-up test will be given the following Monday.",
+    "Second graders should return their signed practice sheet by Thursday.",
+    "Second graders will also get a note about the new homework folder."
+   ],
+   "revised": [
+    "Spelling Homework",
+    "Second graders will bring home a new spelling list every Monday.",
+    "Please help your child practice the words for ten minutes each night.",
+    "Second graders will take the weekly spelling test on Friday at 9:30 a.m.",
+    "If your child is absent on Friday, the make-up test will be given the following Monday.",
+    "Second graders should return their signed practice sheet by Wednesday."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "spelling test moved from 9:00 a.m. to 9:30 a.m."
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "practice sheet due Thursday changed to Wednesday"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "removed",
+     "note": "sentence about homework folder note dropped"
+    }
+   ]
+  },
+  {
+   "id": "DC1_02",
+   "original": [
+    "Playground Repairs",
+    "Crews will begin repairing the lower playground on Monday.",
+    "The playground will be closed during recess while the work is done.",
+    "Weather permitting, the new swings will open on Friday.",
+    "During repairs, all students will use the side field for recess.",
+    "Please send your child in sneakers and with a water bottle.",
+    "Ms. Patel from the district office will check the new swings before they open.",
+    "We will share a map of the finished play area when the work is done."
+   ],
+   "revised": [
+    "Playground Repairs",
+    "Crews will begin repairing the upper playground on Monday.",
+    "The playground will be closed during recess while the work is done.",
+    "Weather permitting, the new swings will open on Thursday.",
+    "During repairs, all students will use the side field for recess.",
+    "Please send your child in sneakers and with a water bottle.",
+    "Ms. Patel from the district office will check the new swings before they open.",
+    "We will share a map of the finished play area when the work is done.",
+    "The water fountain by the gate will stay off while the fence is replaced."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "repairs moved from lower to upper playground"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "weather-permitting opening moved from Friday to Thursday"
+    },
+    {
+     "original_idx": [],
+     "revised_idx": [
+      8
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "added",
+     "note": "new sentence about water fountain during fence work"
+    }
+   ]
+  },
+  {
+   "id": "DC1_03",
+   "original": [
+    "Grade 5 Class 2 will perform 'The Garden Gate' on Friday, April 17, at 6:30 p.m.",
+    "Grade 5 Class 2 students should arrive in the music room by 6:00 p.m. for warm-ups.",
+    "Families may pick up programs in the front hall before the show.",
+    "We will sell tickets at the door, and all the money will go to the music program.",
+    "If you can help with costumes, please email the school office by Wednesday.",
+    "A reception with cookies will follow the show in the cafeteria.",
+    "Please keep younger brothers and sisters with you during the performance."
+   ],
+   "revised": [
+    "Grade 5 Class 2 will perform 'The Garden Gate' on Friday, April 17, at 7:00 p.m.",
+    "Grade 5 Class 2 students should arrive in the music room by 6:00 p.m. for warm-ups.",
+    "Families may pick up programs in the front hall before the show.",
+    "We will sell tickets at the door.",
+    "All the money will go to the music program.",
+    "If you can help with costumes, please email the school office by Wednesday.",
+    "A reception with cookies will follow the show in the cafeteria.",
+    "Please keep younger brothers and sisters with you during the performance."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      0
+     ],
+     "revised_idx": [
+      0
+     ],
+     "audience": {
+      "grades": [
+       5
+      ],
+      "classes": [
+       2
+      ]
+     },
+     "kind": "time",
+     "note": "curtain time moved from 6:30 p.m. to 7:00 p.m."
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3,
+      4
+     ],
+     "audience": {
+      "grades": [
+       5
+      ],
+      "classes": [
+       2
+      ]
+     },
+     "kind": "split",
+     "note": "ticket and money sentence split into two sentences"
+    }
+   ]
+  },
+  {
+   "id": "DC1_04",
+   "original": [
+    "Bus Safety Drill",
+    "Grades 3-4 will practice the bus safety drill on Tuesday morning.",
+    "Third graders will practice the rear door exit at 9:30 a.m., and fourth graders will practice the front door exit at 10:15 a.m.",
+    "Students will wait in the front hallway until their bus is called.",
+    "Unless it rains, the drill will be held outside by the bus loop.",
+    "The drill will take about twenty minutes.",
+    "Teachers will take attendance on the bus before students return to class.",
+    "The 2nd grade rooms will not take part in this drill."
+   ],
+   "revised": [
+    "Bus Safety Drill",
+    "Grades 3-4 will practice the bus safety drill on Wednesday morning.",
+    "Third graders will practice the rear door exit at 9:30 a.m., and fourth graders will practice the front door exit at 10:15 a.m.",
+    "Students will wait in the front hallway until their bus is called.",
+    "Unless it rains, the drill will be held outside by the north parking lot.",
+    "The drill will take about twenty minutes, and teachers will take attendance on the bus before students return to class.",
+    "The 2nd grade rooms will not take part in this drill."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "drill day moved from Tuesday to Wednesday morning"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "rain-or-shine location changed from bus loop to north parking lot; unless it rains still applies"
+    },
+    {
+     "original_idx": [
+      5,
+      6
+     ],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "merge",
+     "note": "duration sentence and attendance sentence merged into one"
+    }
+   ]
+  },
+  {
+   "id": "DC1_05",
+   "original": [
+    "Grade 6 Information",
+    "Our food drive will run from Monday, November 2, through Friday, November 13.",
+    "Please send in canned soup, pasta, and cereal.",
+    "All donations will go to the community pantry on Oak Street.",
+    "Families may drop off bags in the front office before 8:30 a.m.",
+    "Students who bring in five items will get a sticker for their folder.",
+    "We will announce the class with the most donations on Friday, November 20.",
+    "Grade 2 is collecting books for the library this month instead."
+   ],
+   "revised": [
+    "Grade 6 Information",
+    "Our food drive will run from Monday, November 2, through Friday, November 20.",
+    "Please send in canned soup, rice, and cereal.",
+    "All donations will go to the community pantry on Oak Street.",
+    "Families may drop off bags in the front office before 8:30 a.m.",
+    "Students who bring in five items will get a free book from the book fair.",
+    "We will announce the class with the most donations on Friday, November 20.",
+    "Grade 2 is collecting books for the library this month instead."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "drive end date moved from November 13 to November 20"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "pasta replaced by rice in requested items"
+    },
+    {
+     "original_idx": [
+      5
+     ],
+     "revised_idx": [
+      5
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "reward changed from a sticker to a free book"
+    }
+   ]
+  },
+  {
+   "id": "DC1_06",
+   "original": [
+    "Reading Challenge",
+    "All K-5 students will keep a reading log during March.",
+    "Please help your child write down the minutes you read together each night.",
+    "Students who finish ten books will add a leaf to the reading tree in the library.",
+    "We hope every family will join the reading challenge this spring.",
+    "The library will stay open late on Thursdays until 5:00 p.m.",
+    "Books from the public library count too."
+   ],
+   "revised": [
+    "Reading Challenge",
+    "All K-5 students will track their reading on a log during March.",
+    "Please help your child write down the minutes you read together every evening.",
+    "Students who finish ten books will add a leaf to the reading tree in the library.",
+    "We hope all families will take part in the reading challenge this spring.",
+    "The library will stay open late on Thursdays until 5:00 p.m.",
+    "Books from the public library count too."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "reworded only: keep a reading log to track their reading on a log"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "reworded only: each night to every evening"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "reworded only: every family will join to all families will take part"
+    }
+   ]
+  },
+  {
+   "id": "DC1_07",
+   "original": [
+    "Family STEM Night",
+    "All grades are invited to Family STEM Night on Thursday, February 19, from 6:00 p.m. to 7:30 p.m.",
+    "Grades 2 and 5 will show their bridge projects in the cafetorium.",
+    "Families in Mrs. L.'s class may arrive at 5:30 p.m. to help set up.",
+    "Room 1 will run the paper airplane station in the gym.",
+    "Grade 3 will hold its own math morning next week.",
+    "Please use the west doors near the bus loop."
+   ],
+   "revised": [
+    "Family STEM Night",
+    "All grades are invited to Family STEM Night on Thursday, February 19, from 6:00 p.m. to 8:00 p.m.",
+    "Grades 2, 4, and 5 will show their bridge projects in the cafetorium.",
+    "Families in Mrs. L.'s class may arrive at 5:30 p.m. to help set up.",
+    "Room 1 will run the paper airplane station in the gym.",
+    "Grade 3 will hold its own math morning next week.",
+    "Please use the east doors near the flagpole."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "end time moved from 7:30 p.m. to 8:00 p.m."
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       2,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "audience",
+     "note": "Grade 4 added to the project showcase audience"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [
+      6
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "no audience stated so all grades affected; west doors at bus loop changed to east doors at flagpole"
+    }
+   ]
+  },
+  {
+   "id": "DC2_01",
+   "original": [
+    "Grade 2 families, our locker cleanout will be on Friday, May 15.",
+    "Students should bring a sturdy bag to carry home papers and small supplies.",
+    "Please label the bag with your child's name.",
+    "Ms. Patel will help students sort reusable supplies in the cafeteria at 1:00 p.m.",
+    "Any items left in lockers after dismissal will be donated.",
+    "Thank you for helping us finish the year organized."
+   ],
+   "revised": [
+    "Grade 2 families, our locker cleanout will be on Friday, May 22.",
+    "Students should bring a reusable bag to carry home papers and small supplies.",
+    "Please label the bag with your child's name.",
+    "Ms. Patel will help students sort reusable supplies in the gym at 1:00 p.m.",
+    "Any items left in lockers after dismissal will be donated.",
+    "Thank you for helping us finish the year organized."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      0
+     ],
+     "revised_idx": [
+      0
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "cleanout moved from May 15 to May 22"
+    },
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "bag changed from sturdy to reusable"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "sorting moved from cafeteria to gym"
+    }
+   ]
+  },
+  {
+   "id": "DC2_02",
+   "original": [
+    "Grade 6 Information",
+    "Choir rehearsal will be on Tuesday, March 3, at 7:45 a.m. in the music room.",
+    "Please arrive by 7:30 a.m. so we can warm up before the bell.",
+    "Students who need a ride to school should bring a note from a parent.",
+    "Ms. Chen will collect permission slips for the spring concert after rehearsal.",
+    "Bring a labeled water bottle and wear comfortable shoes.",
+    "Our spring concert will be on Thursday, April 9, at 6:30 p.m."
+   ],
+   "revised": [
+    "Grade 6 Information",
+    "Choir rehearsal will be on Tuesday, March 10, at 7:45 a.m. in the music room.",
+    "Please arrive by 7:35 a.m. so we can warm up before the bell.",
+    "Students who need a ride to school should bring a note from a parent.",
+    "Ms. Chen will collect permission slips for the spring concert after rehearsal.",
+    "Bring a labeled water bottle and wear comfortable shoes.",
+    "Our spring concert will be on Thursday, April 9, at 6:30 p.m.",
+    "A limited number of choir shirts will be available for $8."
+   ],
+   "original_headings": [
+    0
+   ],
+   "revised_headings": [
+    0
+   ],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "rehearsal moved from March 3 to March 10"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "arrival time moved from 7:30 to 7:35 a.m."
+    },
+    {
+     "original_idx": [],
+     "revised_idx": [
+      7
+     ],
+     "audience": {
+      "grades": [
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "added",
+     "note": "added choir shirt notice"
+    }
+   ]
+  },
+  {
+   "id": "DC2_03",
+   "original": [
+    "K-5 students and families are invited to join the walking school bus every Wednesday morning.",
+    "We will leave the north gate at 7:40 a.m. and walk to school together.",
+    "If it rains, the walking school bus will meet in the gym instead of the north gate.",
+    "An adult must walk with each group of students.",
+    "Students should wear comfortable shoes and bring a water bottle.",
+    "No student will walk alone, even on nice days.",
+    "Please tell the office by Tuesday if your family plans to join."
+   ],
+   "revised": [
+    "K-5 students and families are invited to join the walking school bus every Wednesday morning.",
+    "We will leave the north gate at 7:30 a.m. and walk to school together.",
+    "If it rains, the walking school bus will meet in the library instead of the north gate.",
+    "An adult must walk with each group of students.",
+    "Students should wear comfortable shoes and bring a water bottle.",
+    "No student will walk alone, even on nice days."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "departure moved from 7:40 to 7:30 a.m."
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "rain location changed from gym to library"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "removed",
+     "note": "removed family reminder"
+    }
+   ]
+  },
+  {
+   "id": "DC2_04",
+   "original": [
+    "Grades 2 and 5 will have vision screenings on Monday, October 5, with Grade 2 starting at 9:00 a.m. and Grade 5 starting at 10:30 a.m.",
+    "Please return updated health forms to the school nurse by Friday, October 2, unless your child already submitted one online.",
+    "Families can send forms in a sealed envelope or submit them online through the parent portal.",
+    "If your child needs medication at school, include a signed doctor's order with the form.",
+    "Families who need a paper copy can pick one up in the office, and completed forms should be returned to Ms. Green by the deadline.",
+    "The school nurse will call families whose forms are still missing after the deadline.",
+    "Thank you for keeping our school community healthy."
+   ],
+   "revised": [
+    "Grades 2 and 5 will have vision screenings on Monday, October 12, with Grade 2 starting at 9:00 a.m. and Grade 5 starting at 10:30 a.m.",
+    "Please return updated health forms to the school nurse by Friday, October 9, unless your child already submitted one online.",
+    "Families can send forms in a sealed envelope or submit them online through the parent portal.",
+    "If your child needs medication at school, include a signed doctor's order with the form.",
+    "Families who need a paper copy can pick one up in the office.",
+    "Completed forms should be returned to Ms. Green by the deadline.",
+    "The school nurse will call families whose forms are still missing after the deadline.",
+    "Thank you for keeping our school community healthy."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      0
+     ],
+     "revised_idx": [
+      0
+     ],
+     "audience": {
+      "grades": [
+       2,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "vision screening moved from October 5 to October 12"
+    },
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       2,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "form deadline moved from October 2 to October 9"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4,
+      5
+     ],
+     "audience": {
+      "grades": [
+       2,
+       5
+      ],
+      "classes": "all"
+     },
+     "kind": "split",
+     "note": "one sentence split into two"
+    }
+   ]
+  },
+  {
+   "id": "DC2_05",
+   "original": [
+    "All grades are invited to celebrate Pajama Day on Friday, January 23.",
+    "Students may wear school-appropriate pajamas and bring a favorite book.",
+    "All students will meet in the gym at 8:30 a.m. for a pajama breakfast.",
+    "Grades 1-3 will lead the pajama parade through the main hallway at 9:00 a.m.",
+    "The Grade 3 hallway will be decorated with paper stars for the parade.",
+    "Families are welcome to join us in the cafeteria after the parade.",
+    "Ms. Lopez will read a bedtime story in the library at 2:15 p.m.",
+    "Please send pajamas in a labeled bag if your child prefers to change at school.",
+    "We look forward to a cozy day together."
+   ],
+   "revised": [
+    "All grades are invited to celebrate Pajama Day on Friday, January 23.",
+    "Students may wear school-appropriate pajamas and bring a small stuffed animal.",
+    "All students will meet in the gym at 8:30 a.m. for a pajama breakfast.",
+    "All grades will lead the pajama parade through the main hallway at 9:00 a.m.",
+    "The Grade 3 hallway will be decorated with paper stars for the parade.",
+    "Families are welcome to join us in the cafeteria after the parade.",
+    "Ms. Lopez will read a bedtime story in the library at 2:00 p.m.",
+    "Please send pajamas in a labeled bag if your child prefers to change at school.",
+    "We look forward to a cozy day together."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "item",
+     "note": "favorite book changed to small stuffed animal"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "audience",
+     "note": "parade leaders expanded from Grades 1-3 to all grades"
+    },
+    {
+     "original_idx": [
+      6
+     ],
+     "revised_idx": [
+      6
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "story moved from 2:15 to 2:00 p.m."
+    }
+   ]
+  },
+  {
+   "id": "DC2_06",
+   "original": [
+    "All students will use the outdoor classroom this spring.",
+    "Second graders will visit on Tuesday, April 14, weather permitting.",
+    "Grades 3-4 will visit on Thursday, April 16, from 9:00 a.m. to 10:00 a.m., weather permitting.",
+    "The Grade 5 hallway will be used as a quiet reading area while classes are outside.",
+    "Students should wear closed-toe shoes and bring a jacket.",
+    "If it rains, each class will meet in the library instead.",
+    "Ms. Brooks will post the sign-up sheet outside the office on Monday.",
+    "Families are welcome to join their child's class outdoors.",
+    "Please contact the office if you have questions about accessibility."
+   ],
+   "revised": [
+    "All students will use the outdoor classroom this spring.",
+    "Second graders will visit on Tuesday, April 21, weather permitting.",
+    "Grades 3-4 will visit on Thursday, April 16, from 10:00 a.m. to 11:00 a.m., weather permitting.",
+    "The Grade 6 hallway will be used as a quiet reading area while classes are outside.",
+    "Students should wear closed-toe shoes and bring a jacket.",
+    "If it rains, each class will meet in the library instead.",
+    "Ms. Brooks will post the sign-up sheet outside the office on Monday.",
+    "Families are welcome to join their child's class outdoors.",
+    "Please contact the office if you have questions about accessibility."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "date",
+     "note": "second grade visit moved from April 14 to April 21"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       3,
+       4
+      ],
+      "classes": "all"
+     },
+     "kind": "time",
+     "note": "Grades 3-4 visit moved from 9:00-10:00 to 10:00-11:00 a.m."
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "place",
+     "note": "quiet reading area moved from the Grade 5 hallway to the Grade 6 hallway"
+    }
+   ]
+  },
+  {
+   "id": "DC2_07",
+   "original": [
+    "All grades are invited to the end-of-year picnic on Friday, June 5, from 11:30 a.m. to 1:30 p.m.",
+    "The 2nd grade classes will perform a short thank-you song at 12:15 p.m.",
+    "Grade 5 Class 2 will sell raffle tickets at the main table.",
+    "Room 1 will provide extra napkins and plates.",
+    "Mrs. L.'s class will collect canned food donations near the stage.",
+    "Families should bring a picnic blanket and a refillable water bottle.",
+    "Volunteers should meet Ms. Carter by the flagpole at 11:00 a.m.",
+    "If it rains, the picnic will move to the gym.",
+    "We hope you can join us for this special afternoon."
+   ],
+   "revised": [
+    "All grades are invited to the end-of-year picnic on Friday, June 5, from 11:30 a.m. to 1:30 p.m.",
+    "The 2nd grade classes will perform a brief thank-you song at 12:15 p.m.",
+    "Grade 5 Class 2 will handle raffle ticket sales at the main table.",
+    "Room 1 will supply extra napkins and plates.",
+    "Mrs. L.'s class will gather canned food donations near the stage.",
+    "Families should bring a picnic blanket and a refillable water bottle.",
+    "Volunteers should meet Ms. Carter by the flagpole at 11:00 a.m.",
+    "If it rains, the picnic will move to the gym.",
+    "We hope you can join us for this special afternoon."
+   ],
+   "original_headings": [],
+   "revised_headings": [],
+   "changes": [
+    {
+     "original_idx": [
+      1
+     ],
+     "revised_idx": [
+      1
+     ],
+     "audience": {
+      "grades": [
+       2
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "short changed to brief"
+    },
+    {
+     "original_idx": [
+      2
+     ],
+     "revised_idx": [
+      2
+     ],
+     "audience": {
+      "grades": [
+       5
+      ],
+      "classes": [
+       2
+      ]
+     },
+     "kind": "wording",
+     "note": "sell raffle tickets rephrased as handle raffle ticket sales"
+    },
+    {
+     "original_idx": [
+      3
+     ],
+     "revised_idx": [
+      3
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": [
+       1
+      ]
+     },
+     "kind": "wording",
+     "note": "provide changed to supply"
+    },
+    {
+     "original_idx": [
+      4
+     ],
+     "revised_idx": [
+      4
+     ],
+     "audience": {
+      "grades": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "classes": "all"
+     },
+     "kind": "wording",
+     "note": "collect changed to gather"
+    }
+   ]
+  }
+ ]
+}

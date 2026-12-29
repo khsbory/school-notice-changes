@@ -357,6 +357,13 @@ function addCardList(group, cards, offset, targets) {
   }
 }
 
+function addEmptyFirstTier(group, foldedOnly) {
+  group.append(element('h3', t('우리 아이 학년·반으로 확인된 변경 없음')),
+    element('p', t(foldedOnly
+      ? '해당하는 변경이 없다는 뜻은 아닙니다. 아래의 다른 학년 변경을 펼쳐 확인해 주세요.'
+      : '해당하는 변경이 없다는 뜻은 아닙니다. 아래 변경도 확인해 주세요.')));
+}
+
 function addDefaultGroups(cards, targets) {
   let offset = 0;
   const groups = ['우리 아이 학년·반 변경', '전교 공통 및 기타 변경'];
@@ -364,7 +371,11 @@ function addDefaultGroups(cards, targets) {
     const tierCards = cards.filter((card) => card.tier === index + 1);
     const group = element('div');
     group.className = 'change-group';
-    group.append(element('h3', count(rawLabel, tierCards.length)));
+    if (index === 0 && !tierCards.length) {
+      addEmptyFirstTier(group, false);
+    } else {
+      group.append(element('h3', count(rawLabel, tierCards.length)));
+    }
     addCardList(group, tierCards, offset, targets);
     offset += tierCards.length;
     resultBody.append(group);
@@ -429,7 +440,10 @@ function showResults({ defaultCards, otherGradeCards }) {
   } else if (defaultCards.length) {
     addDefaultGroups(defaultCards, targets);
   } else if (otherGradeCards.length) {
-    resultBody.append(element('p', t('기본으로 표시할 변경이 없습니다.')));
+    const group = element('div');
+    group.className = 'change-group';
+    addEmptyFirstTier(group, true);
+    resultBody.append(group);
   } else {
     resultBody.append(element('p', t('바뀐 문장을 찾지 못했습니다.')));
   }

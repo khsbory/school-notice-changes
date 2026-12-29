@@ -12,3 +12,5 @@
 /evaluation/sealed/v4/engine-21b7b44.js text eol=lf
 /evaluation/sealed/en/score*.mjs -text
 /evaluation/sealed/en/engines/** -text
+/evaluation/sealed/en/SEALED_C.sha256 -text
+/evaluation/sealed/en/screen.py -text

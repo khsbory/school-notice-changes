@@ -184,7 +184,7 @@ test('an only-other-grade comparison serializes a disclosure and clears it on in
   await submit();
   const body = byId('result-body');
   assert.equal(byId('result-title').textContent, '바뀐 문장 묶음 1개');
-  assert.equal(body.children[0].textContent, '기본으로 표시할 변경이 없습니다.');
+  assert.deepEqual(body.children[0].children.map(node => node.tag), ['h3', 'p']);
   const [details] = descendants(body, 'details');
   details.open = true;
   byId('classNumber').events.get('input')();
@@ -355,6 +355,72 @@ test('Korean notices keep Korean-engine headings and labels with English UI', as
   assert.match(other.textContent, /Audience unspecified/);
   assert.doesNotMatch(other.textContent, /Not confirmed who this is for/);
 });
+
+const phase5Copy = {
+  ko: {
+    heading: '우리 아이 학년·반으로 확인된 변경 없음',
+    general: '해당하는 변경이 없다는 뜻은 아닙니다. 아래 변경도 확인해 주세요.',
+    folded: '해당하는 변경이 없다는 뜻은 아닙니다. 아래의 다른 학년 변경을 펼쳐 확인해 주세요.',
+    other: '전교 공통 및 기타 변경 1개',
+    disclosure: '다른 학년 변경 1개',
+    selected: '우리 아이 학년·반 변경 1개',
+    emptyOther: '전교 공통 및 기타 변경 0개',
+    unchanged: '바뀐 문장을 찾지 못했습니다.',
+  },
+  en: {
+    heading: 'No change confirmed for your grade or class',
+    general: 'This does not mean nothing changed for your child. Check the changes below.',
+    folded: 'This does not mean nothing changed for your child. Expand the changes for other grades below and check them.',
+    other: 'Schoolwide and other changes (1)',
+    disclosure: 'Changes for other grades (1)',
+    selected: 'Changes for your child’s grade and class (1)',
+    emptyOther: 'Schoolwide and other changes (0)',
+    unchanged: 'No changed sentences found.',
+  },
+};
+
+for (const [language, copy] of Object.entries(phase5Copy)) {
+  for (const [kind, audience] of [['general', '전교생'], ['folded', '5학년']]) {
+    test(`Phase 5 Korean empty first group with ${kind} changes in ${language}`, async () => {
+      const before = `${audience}은 강당에서 모입니다.`;
+      const after = `${audience}은 도서관에서 모입니다.`;
+      const { byId, submit } = render(before, after, language);
+      await submit();
+      const body = byId('result-body');
+      const [first, next] = body.children;
+      assert.deepEqual(first.children.map(node => [node.tag, node.textContent]), [
+        ['h3', copy.heading], ['p', copy[kind]],
+      ]);
+      assert.equal(first.children[1].attributes.size, 0);
+      assert.equal(descendants(body, 'p').filter(node => node.textContent === copy[kind]).length, 1);
+      assert.equal(descendants(body, 'details').length, Number(kind === 'folded'));
+      if (kind === 'folded') {
+        assert.equal(next.tag, 'details');
+        assert.equal(next.children[0].textContent, copy.disclosure);
+        assert.ok(!next.open && !next.hasAttribute('open'));
+      } else {
+        assert.equal(next.children[0].textContent, copy.other);
+      }
+      assert.equal(descendants(next, 'li').length, 1);
+      assert.deepEqual(descendants(next, 'li').flatMap(card => descendants(card, 'p')
+        .filter(node => node.className === 'source-text').map(node => node.textContent)), [before, after]);
+    });
+  }
+
+  test(`Phase 5 Korean selected-only and unchanged controls in ${language}`, async () => {
+    const before = '2학년 1반은 강당에서 모입니다.';
+    const after = '2학년 1반은 도서관에서 모입니다.';
+    const selected = render(before, after, language);
+    await selected.submit();
+    const [first, other] = selected.byId('result-body').children;
+    assert.deepEqual(first.children.map(node => node.tag), ['h3', 'ul']);
+    assert.equal(first.children[0].textContent, copy.selected);
+    assert.deepEqual(other.children.map(node => [node.tag, node.textContent]), [['h3', copy.emptyOther]]);
+    const unchanged = render(before, before, language);
+    await unchanged.submit();
+    assert.deepEqual(unchanged.byId('result-body').children.map(node => [node.tag, node.textContent]), [['p', copy.unchanged]]);
+  });
+}
 
 test('English landing intro uses mention wording and Korean intro stays intact', () => {
   const intro = '원래 공지와 수정 공지를 붙여 넣으면, 우리 아이 학년·반 변경부터 볼 수 있습니다. 전교 공통 및 기타 변경이 이어지며, 다른 학년 변경은 펼쳐서 볼 수 있습니다.';
