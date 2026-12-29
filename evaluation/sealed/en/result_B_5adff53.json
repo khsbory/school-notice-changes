@@ -1,0 +1,3683 @@
+{
+ "commit": "5adff53",
+ "T": {
+  "pairs": 28,
+  "sel": 336,
+  "sev1Rel": 275,
+  "G1miss": 0,
+  "rel": 530,
+  "G2hit": 530,
+  "G3irrDefault": 508,
+  "G4den": 247,
+  "G4hit": 230,
+  "relAny": 530,
+  "irr": 526
+ },
+ "rates": {
+  "G1": 0,
+  "G2": 1,
+  "G3": 1.5119047619047619,
+  "G4": 0.9311740890688259,
+  "recallAnyTier": 1
+ },
+ "fails": [
+  {
+   "p": "NB1_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB1_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB1_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB1_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 2,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB1_02",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 5,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB1_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_03",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 1,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB1_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB1_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB1_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_05",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB1_05",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB1_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB1_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 3,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_02",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "NB2_03",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "NB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "NB2_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 2,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_05",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "NB2_06",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_06",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_06",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 2,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "NB2_07",
+   "g": 5,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "NB2_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB1_03",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_04",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB1_05",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB1_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB1_07",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "wording"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_01",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_02",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "date"
+  },
+  {
+   "p": "DB2_03",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "removed"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 5,
+   "c": 2,
+   "kind": "G4_FIRST_NOT_REL"
+  },
+  {
+   "p": "DB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "audience"
+  },
+  {
+   "p": "DB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_04",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_06",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_06",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "time"
+  },
+  {
+   "p": "DB2_06",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 1,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 2,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 2,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 3,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 4,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 5,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 5,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "added"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 1,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "place"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "split"
+  },
+  {
+   "p": "DB2_07",
+   "g": 6,
+   "c": 2,
+   "kind": "IRR_IN_DEFAULT",
+   "ck": "item"
+  }
+ ]
+}

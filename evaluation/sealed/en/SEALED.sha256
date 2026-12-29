@@ -1,0 +1,5 @@
+cb7f1e0a27323178706bd8e6678ed14733e1b7f39270bd5185f70afc9aa525ab *set_A.json
+a7a614aab9dba06d10d16cdc72ec44d38e4c5ac0120fb608cc5b8fe1cf9f5e04 *set_B.json
+d0e4b7eb88385d39be4b8facef86c2c29bf3d9fab7d3893134ab6e0f05bf0fc5 *score.mjs
+sealed 2026-12-29 14:56:54 KST
+2026-12-29 채점 전 변경: import 경로만 changed-sentences.js -> comparison.js (영어판 진입점). 기준·계산 동일. 새 sha 94749c73fdd363e65420a8858f3e9c6a66c4369585174fba8554eee6811e041c

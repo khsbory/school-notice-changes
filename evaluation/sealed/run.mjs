@@ -53,3 +53,6 @@ console.log(JSON.stringify({
     v4UsingRepairedDefaultTiers: v4Counts(replay(4, 'posthoc-repair')),
   },
 }, null, 2));
+
+// Preserve the historical Korean JSON as the first record; English is separate.
+if (!process.argv.includes('--ko-only')) await import('./en/run.mjs');

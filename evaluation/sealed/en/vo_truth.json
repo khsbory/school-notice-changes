@@ -1,0 +1,507 @@
+[
+ {
+  "id": "NV1_01",
+  "original": [
+   "Cafeteria Menu Update",
+   "Due to a delivery delay from our food supplier, the lunch menu for all grades will change on Thursday, October 16.",
+   "Instead of baked ziti, the cafeteria will serve grilled cheese sandwiches with tomato soup.",
+   "A vegetarian hummus box and fresh fruit will remain available as the daily alternative.",
+   "Second graders will eat in the cafeteria at 11:20 a.m., and Grade 4 will eat at 12:05 p.m.",
+   "Milk and water will still be included with every meal at no extra charge.",
+   "Please email Ms. Morales in the front office if your child has a new food allergy."
+  ],
+  "revised": [
+   "Cafeteria Menu Update",
+   "Due to a delivery delay from our food supplier, the lunch menu for all grades will change on Friday, October 17.",
+   "Instead of baked ziti, the cafeteria will serve turkey and cheese wraps with carrot sticks.",
+   "A vegetarian hummus box and fresh fruit will remain available as the daily alternative.",
+   "Second graders will eat in the cafeteria at 11:20 a.m., and Grade 4 will eat at 12:20 p.m.",
+   "Milk and water will still be included with every meal at no extra charge.",
+   "Please email Ms. Morales in the front office if your child has a new food allergy."
+  ],
+  "original_headings": [
+   0
+  ],
+  "revised_headings": [
+   0
+  ],
+  "changes": [
+   {
+    "original_idx": [
+     1
+    ],
+    "revised_idx": [
+     1
+    ],
+    "audience": {
+     "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "classes": "all"
+    },
+    "kind": "date",
+    "note": "Menu change date moved from Thursday, October 16 to Friday, October 17 for all grades."
+   },
+   {
+    "original_idx": [
+     2
+    ],
+    "revised_idx": [
+     2
+    ],
+    "audience": {
+     "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "classes": "all"
+    },
+    "kind": "item",
+    "note": "Replacement entree changed from grilled cheese and tomato soup to turkey wraps and carrot sticks."
+   },
+   {
+    "original_idx": [
+     4
+    ],
+    "revised_idx": [
+     4
+    ],
+    "audience": {
+     "grades": [
+      4
+     ],
+     "classes": "all"
+    },
+    "kind": "time",
+    "note": "Only Grade 4 lunch time changed from 12:05 p.m. to 12:20 p.m.; second graders unchanged."
+   }
+  ]
+ },
+ {
+  "id": "NV1_02",
+  "original": [
+   "Our spring after-school tutoring program begins next Monday at 3:15 p.m.",
+   "Tuesday reading support sessions are open to Grade 2 students who returned a signed permission slip.",
+   "Students in Grade 5 Class 2 will meet with Mr. Brooks in the art room right after the Grade 1 music showcase wraps up at 3:15 p.m.",
+   "Grades 3-4 math tutoring will continue to meet on Thursdays from 3:15 p.m. to 4:15 p.m.",
+   "Light snacks will be provided in the hallway before each group starts.",
+   "Families must pick up students at the main entrance no later than 4:20 p.m."
+  ],
+  "revised": [
+   "Our spring after-school tutoring program begins next Monday at 3:15 p.m.",
+   "Tuesday reading support sessions are open to Grade 6 students who returned a signed permission slip.",
+   "Students in Grade 5 Class 2 will meet with Mr. Brooks in the library right after the Grade 1 music showcase wraps up at 3:15 p.m.",
+   "Grades 3-4 math tutoring will continue to meet on Thursdays from 3:15 p.m. to 4:15 p.m.",
+   "Please note that Grades 3-4 students need to bring their own math workbooks and two sharpened pencils to Thursday sessions.",
+   "Light snacks will be provided in the hallway before each group starts.",
+   "Families must pick up students at the main entrance no later than 4:20 p.m."
+  ],
+  "original_headings": [],
+  "revised_headings": [],
+  "changes": [
+   {
+    "original_idx": [
+     1
+    ],
+    "revised_idx": [
+     1
+    ],
+    "audience": {
+     "grades": [
+      2,
+      6
+     ],
+     "classes": "all"
+    },
+    "kind": "audience",
+    "note": "Tuesday reading support changed from Grade 2 to Grade 6, affecting both grades."
+   },
+   {
+    "original_idx": [
+     2
+    ],
+    "revised_idx": [
+     2
+    ],
+    "audience": {
+     "grades": [
+      5
+     ],
+     "classes": [
+      2
+     ]
+    },
+    "kind": "place",
+    "note": "Grade 5 Class 2 tutoring room moved from the art room to the library; Grade 1 is only another event."
+   },
+   {
+    "original_idx": [],
+    "revised_idx": [
+     4
+    ],
+    "audience": {
+     "grades": [
+      3,
+      4
+     ],
+     "classes": "all"
+    },
+    "kind": "added",
+    "note": "Added supply reminder for Grades 3-4 Thursday math tutoring."
+   }
+  ]
+ },
+ {
+  "id": "NV1_03",
+  "original": [
+   "Annual Student Hearing Screening",
+   "Our school nurse, Ms. Chen, will conduct free routine hearing screenings next month.",
+   "Screenings for Grades 2 and 5 are scheduled for Tuesday, November 4, starting at 9:00 a.m.",
+   "Students in Grade 4, Room 1 will be screened in the nurse's office during morning homeroom.",
+   "Each screening takes about five minutes, and results are sent home only if a follow-up visit is recommended.",
+   "Students who wear hearing aids should bring them as usual on screening day.",
+   "Please return the opt-out form to the main office by Friday if you do not want your child to participate."
+  ],
+  "revised": [
+   "Annual Student Hearing Screening",
+   "Our school nurse, Ms. Chen, will conduct free routine hearing screenings next month.",
+   "Screenings for Grades 2 and 5 are scheduled for Thursday, November 6, starting at 9:00 a.m.",
+   "Students in Grade 4, Room 1 will be screened in the conference room during morning homeroom.",
+   "Each screening takes about five minutes.",
+   "Results are sent home only if a follow-up visit is recommended.",
+   "Students who wear hearing aids should bring them as usual on screening day.",
+   "Please return the opt-out form to the main office by Friday if you do not want your child to participate."
+  ],
+  "original_headings": [
+   0
+  ],
+  "revised_headings": [
+   0
+  ],
+  "changes": [
+   {
+    "original_idx": [
+     2
+    ],
+    "revised_idx": [
+     2
+    ],
+    "audience": {
+     "grades": [
+      2,
+      5
+     ],
+     "classes": "all"
+    },
+    "kind": "date",
+    "note": "Hearing screening date for Grades 2 and 5 moved from Tuesday, November 4 to Thursday, November 6."
+   },
+   {
+    "original_idx": [
+     3
+    ],
+    "revised_idx": [
+     3
+    ],
+    "audience": {
+     "grades": [
+      4
+     ],
+     "classes": [
+      1
+     ]
+    },
+    "kind": "place",
+    "note": "Grade 4, Room 1 screening location changed from the nurse's office to the conference room."
+   },
+   {
+    "original_idx": [
+     4
+    ],
+    "revised_idx": [
+     4,
+     5
+    ],
+    "audience": {
+     "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "classes": "all"
+    },
+    "kind": "split",
+    "note": "General screening duration and results sentence split into two sentences."
+   }
+  ]
+ },
+ {
+  "id": "DV1_01",
+  "original": [
+   "Grade 2 families, please note that the hot lunch menu has changed.",
+   "For Grade 2, the new menu will begin on Friday, March 6.",
+   "Students in Grade 2 will now have cheese pizza instead of chicken tenders.",
+   "The salad bar will still be available to all students every day.",
+   "The cafeteria will close at 1:30 p.m. on Friday for cleaning.",
+   "Please send questions to the front office by Thursday.",
+   "The fifth grade garden club will sell cookies after lunch on Friday."
+  ],
+  "revised": [
+   "Grade 2 and Grade 3 families, please note that the hot lunch menu has changed.",
+   "For Grade 2, the new menu will begin on Friday, March 13.",
+   "Students in Grade 2 will now have a veggie burger instead of chicken tenders.",
+   "The salad bar will still be available to all students every day.",
+   "The cafeteria will close at 2 p.m. on Friday for cleaning.",
+   "Please send questions to the front office by Thursday.",
+   "The fifth grade garden club will sell cookies after lunch on Friday."
+  ],
+  "original_headings": [],
+  "revised_headings": [],
+  "changes": [
+   {
+    "original_idx": [
+     0
+    ],
+    "revised_idx": [
+     0
+    ],
+    "audience": {
+     "grades": [
+      3
+     ],
+     "classes": "all"
+    },
+    "kind": "audience",
+    "note": "Grade 3 added to the audience."
+   },
+   {
+    "original_idx": [
+     1
+    ],
+    "revised_idx": [
+     1
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "date",
+    "note": "Menu start date moved to March 13."
+   },
+   {
+    "original_idx": [
+     2
+    ],
+    "revised_idx": [
+     2
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "item",
+    "note": "Cheese pizza replaced with a veggie burger."
+   },
+   {
+    "original_idx": [
+     4
+    ],
+    "revised_idx": [
+     4
+    ],
+    "audience": {
+     "grades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "classes": "all"
+    },
+    "kind": "time",
+    "note": "Cafeteria closing time moved to 2 p.m."
+   }
+  ]
+ },
+ {
+  "id": "DV1_02",
+  "original": [
+   "After-school tutoring for 2nd grade will begin on Tuesday, April 7.",
+   "2nd grade tutoring will meet in the library from 3:15 p.m. to 4:15 p.m.",
+   "2nd grade students should arrive at 3 p.m. for a snack in the cafeteria.",
+   "Ms. Rivera will help students with reading and math homework.",
+   "Students should bring a pencil and a notebook.",
+   "Families must pick up students at the main entrance by 4:30 p.m.",
+   "Please return the signed permission slip by Friday, April 3."
+  ],
+  "revised": [
+   "After-school tutoring for 2nd grade will begin on Tuesday, April 14.",
+   "2nd grade tutoring will meet in Room 12 from 3:15 p.m. to 4:15 p.m.",
+   "2nd grade students should arrive at 3:10 p.m. for a snack in the cafeteria.",
+   "Ms. Rivera will help students with reading and math homework.",
+   "Students should bring a pencil and a notebook.",
+   "Families must pick up students at the main entrance by 4:30 p.m.",
+   "Please return the signed permission slip by Friday, April 3.",
+   "2nd grade students who ride the late bus will wait in the gym after tutoring."
+  ],
+  "original_headings": [],
+  "revised_headings": [],
+  "changes": [
+   {
+    "original_idx": [
+     0
+    ],
+    "revised_idx": [
+     0
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "date",
+    "note": "Start date moved to April 14."
+   },
+   {
+    "original_idx": [
+     1
+    ],
+    "revised_idx": [
+     1
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "place",
+    "note": "Location changed to Room 12."
+   },
+   {
+    "original_idx": [
+     2
+    ],
+    "revised_idx": [
+     2
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "time",
+    "note": "Snack arrival time moved to 3:10 p.m."
+   },
+   {
+    "original_idx": [],
+    "revised_idx": [
+     7
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "added",
+    "note": "New late-bus waiting sentence added."
+   }
+  ]
+ },
+ {
+  "id": "DV1_03",
+  "original": [
+   "Second graders will have a hearing test on Wednesday, May 6.",
+   "The test for second graders will start at 9 a.m. in the school auditorium.",
+   "Ms. Grant will check each second grader one at a time.",
+   "Second graders should eat a normal breakfast and bring their glasses to the test.",
+   "Families will receive the results by Friday, May 15.",
+   "Please call the school nurse if you have questions.",
+   "Second graders who are absent on Wednesday will be tested on Thursday."
+  ],
+  "revised": [
+   "Second graders will have a hearing test on Wednesday, May 13.",
+   "The test for second graders will start at 9 a.m. in the music room.",
+   "Ms. Grant will check each second grader one at a time.",
+   "Second graders should eat a normal breakfast.",
+   "Second graders should bring their glasses to the test.",
+   "Families will receive the results by Friday, May 15.",
+   "Please call the school nurse if you have questions.",
+   "Second graders who are absent on Wednesday will be tested on Thursday."
+  ],
+  "original_headings": [],
+  "revised_headings": [],
+  "changes": [
+   {
+    "original_idx": [
+     0
+    ],
+    "revised_idx": [
+     0
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "date",
+    "note": "Hearing test date moved to May 13."
+   },
+   {
+    "original_idx": [
+     1
+    ],
+    "revised_idx": [
+     1
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "place",
+    "note": "Test location changed to the music room."
+   },
+   {
+    "original_idx": [
+     3
+    ],
+    "revised_idx": [
+     3,
+     4
+    ],
+    "audience": {
+     "grades": [
+      2
+     ],
+     "classes": "all"
+    },
+    "kind": "split",
+    "note": "One sentence split into two."
+   }
+  ]
+ }
+]
