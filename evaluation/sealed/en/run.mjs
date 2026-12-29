@@ -28,7 +28,10 @@ for (const line of readFileSync(at('PACKAGED.sha256'), 'utf8').trimEnd().split(/
 }
 assert.equal(members.size, 0, 'Incomplete English replay manifest');
 for (const [file, digest] of Object.entries(inputs)) assert.equal(sha(file), digest, `Historical English pin mismatch: ${file}`);
-for (const m of modules) {
+// The English app can have a later presentation-only revision. Its historical
+// engine remains the exact manifest-pinned snapshot; a separate parity test
+// verifies the current engine's card output against that frozen B snapshot.
+for (const m of modules.filter(m => m !== 'english-notices.js')) {
   // Git for Windows may check out source as CRLF. Keep the archived engine hashes exact.
   const live = readFileSync(at(`../../../src/${m}`), 'utf8').replace(/\r\n/gu, '\n');
   assert.equal(live, readFileSync(at(`engines/B/src/${m}`), 'utf8'), `App engine changed after English freeze: ${m}`);

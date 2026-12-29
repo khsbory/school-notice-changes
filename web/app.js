@@ -298,7 +298,10 @@ function sentenceCard(card, index, targets) {
   heading.tabIndex = -1;
   item.append(heading);
   if (card.conditional) item.append(element('p', t('조건 있음')));
-  if (card.tier === 2 && card.audienceUnspecified) item.append(element('p', t('대상이 적혀 있지 않음')));
+  if (card.audienceUnspecified) {
+    if ('mentionsSelectedAudience' in card) item.append(element('p', t('누구를 위한 내용인지 확인되지 않음')));
+    else if (card.tier === 2) item.append(element('p', t('대상이 적혀 있지 않음')));
+  }
   for (const [side, title] of Object.entries(editions)) {
     const edition = element('div');
     edition.className = 'card-edition';
@@ -368,6 +371,34 @@ function addDefaultGroups(cards, targets) {
   });
 }
 
+function addEnglishGroups(cards, targets) {
+  const firstOther = cards.findIndex((card) => !card.mentionsSelectedAudience);
+  const split = firstOther === -1 ? cards.length : firstOther;
+  const first = cards.slice(0, split);
+  const other = cards.slice(split);
+  const group = element('div');
+  group.className = 'change-group';
+  if (first.length) {
+    group.append(element('h3', count('선택한 학년·반을 언급하는 변경', first.length)),
+      element('p', t('다른 학생에 관한 내용도 있을 수 있으므로 카드 전체를 확인해 주세요.')));
+    addCardList(group, first, 0, targets);
+  } else {
+    group.append(element('h3', t('선택한 학년·반을 언급하는 변경 문장이 없습니다')),
+      element('p', t(other.length
+        ? '우리 아이에게 해당하는 변경이 없다는 뜻은 아닙니다. 아래의 기타 변경을 확인해 주세요.'
+        : '우리 아이에게 해당하는 변경이 없다는 뜻은 아닙니다. 아래의 다른 학년 변경을 확인해 주세요.')));
+  }
+  resultBody.append(group);
+  if (other.length) {
+    const otherGroup = element('div');
+    otherGroup.className = 'change-group';
+    otherGroup.append(element('h3', count('확인할 기타 변경', other.length)),
+      element('p', t('전교 공통 변경과 앱이 대상을 확인하지 못한 변경이 포함됩니다. 우리 아이에게 해당하는 내용도 있을 수 있습니다.')));
+    addCardList(otherGroup, other, split, targets);
+    resultBody.append(otherGroup);
+  }
+}
+
 function addOtherGrades(cards, offset) {
   const targets = { original: new Map(), revised: new Map() };
   const details = element('details');
@@ -392,7 +423,10 @@ function addOtherGrades(cards, offset) {
 function showResults({ defaultCards, otherGradeCards }) {
   resultTitle.textContent = count('바뀐 문장 묶음', defaultCards.length + otherGradeCards.length);
   const targets = { original: new Map(), revised: new Map() };
-  if (defaultCards.length) {
+  const firstCard = defaultCards[0] ?? otherGradeCards[0];
+  if (firstCard && 'mentionsSelectedAudience' in firstCard) {
+    addEnglishGroups(defaultCards, targets);
+  } else if (defaultCards.length) {
     addDefaultGroups(defaultCards, targets);
   } else if (otherGradeCards.length) {
     resultBody.append(element('p', t('기본으로 표시할 변경이 없습니다.')));

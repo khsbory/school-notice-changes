@@ -228,6 +228,7 @@ export function compareReadingOrder(original, revised, grade, classNumber) {
       conditional: combined.some((row) => row.conditional),
       tier: bucket < 2 ? 1 : bucket < 5 ? 2 : 3,
       audienceUnspecified: uncertain,
+      mentionsSelectedAudience: bucket < 3,
     });
   }
   let i = 0, j = 0;

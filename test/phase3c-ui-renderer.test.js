@@ -66,7 +66,7 @@ test('localization preserves the nested footer language link in both languages',
   }
 });
 
-function render(original, revised) {
+function render(original, revised, language = 'ko', grade = 2) {
   const elements = new Map();
   const frames = [];
   const actions = [];
@@ -102,7 +102,7 @@ function render(original, revised) {
   form.querySelector = () => new Element('button');
   byId('originalText').value = original;
   byId('revisedText').value = revised;
-  byId('grade').value = '2';
+  byId('grade').value = String(grade);
   byId('classNumber').valueAsNumber = 1;
   const source = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8')
     .replace("from './engine.js'", '= engine').replace("import {", 'const {')
@@ -112,7 +112,7 @@ function render(original, revised) {
     .replace('localizePage(document, language, window.location.href);', '');
   runInNewContext(source, {
     engine, messages, chooseLanguage, navigator: { language: 'ko' },
-    window: { location: { search: '?lang=ko' }, addEventListener() {}, scrollX: 0, scrollY: 0 },
+    window: { location: { search: '?lang=' + language }, addEventListener() {}, scrollX: 0, scrollY: 0 },
     document,
     requestAnimationFrame: (callback) => frames.push(callback),
   });
@@ -232,4 +232,132 @@ test('return focuses the invoking link synchronously and removes the button afte
   assert.equal(button.isConnected, true);
   byId('classNumber').events.get('input')();
   assert.equal(button.isConnected, false);
+});
+
+const phase4Copy = {
+  en: {
+    first: 'Changes that mention your grade or class (3)',
+    help: 'Some details may be about other students, so check the whole card.',
+    other: 'Other changes to check (2)',
+    otherHelp: 'These include schoolwide changes and changes where the app could not tell who they are for. Some may apply to your child.',
+    empty: 'No changed sentence mentions your grade or class',
+    emptyHelp: 'This does not mean nothing changed for your child. Check the other changes below.',
+    foldedHelp: 'This does not mean nothing changed for your child. Check the changes for other grades below.',
+    uncertain: 'Not confirmed who this is for',
+    unchanged: 'No changed sentences found.',
+  },
+  ko: {
+    first: '선택한 학년·반을 언급하는 변경 3개',
+    help: '다른 학생에 관한 내용도 있을 수 있으므로 카드 전체를 확인해 주세요.',
+    other: '확인할 기타 변경 2개',
+    otherHelp: '전교 공통 변경과 앱이 대상을 확인하지 못한 변경이 포함됩니다. 우리 아이에게 해당하는 내용도 있을 수 있습니다.',
+    empty: '선택한 학년·반을 언급하는 변경 문장이 없습니다',
+    emptyHelp: '우리 아이에게 해당하는 변경이 없다는 뜻은 아닙니다. 아래의 기타 변경을 확인해 주세요.',
+    foldedHelp: '우리 아이에게 해당하는 변경이 없다는 뜻은 아닙니다. 아래의 다른 학년 변경을 확인해 주세요.',
+    uncertain: '누구를 위한 내용인지 확인되지 않음',
+    unchanged: '바뀐 문장을 찾지 못했습니다.',
+  },
+};
+
+const lunch = (n) => [
+  `Grade 6 students must bring ${n} pencils.`,
+  `Bring ${n} napkins.`,
+  `Grade 4 students must bring ${n} forks.`,
+  `Grades 4 and 5 students must bring ${n} cups.`,
+  `Grade 4 lunch is at ${n} and Grade 5 lunch is later.`,
+  `Grade 3 lunch is at ${n}.`,
+].join('\n');
+
+test('English bucket markers cover every card and preserve the existing ordering', () => {
+  const { defaultCards, otherGradeCards } = engine.compareReadingOrder(lunch(2), lunch(3), 4, 1);
+  assert.deepEqual(defaultCards.map(card => card.original[0].text), [
+    'Grade 4 students must bring 2 forks.', 'Grades 4 and 5 students must bring 2 cups.',
+    'Grade 4 lunch is at 2 and Grade 5 lunch is later.', 'Bring 2 napkins.', 'Grade 3 lunch is at 2.',
+  ]);
+  assert.deepEqual(defaultCards.map(card => card.mentionsSelectedAudience), [true, true, true, false, false]);
+  assert.deepEqual(otherGradeCards.map(card => card.mentionsSelectedAudience), [false]);
+  assert.ok(engine.compareReadingOrder(notice(2), notice(3), 2, 1).defaultCards.every(card => !('mentionsSelectedAudience' in card)));
+});
+
+for (const [language, copy] of Object.entries(phase4Copy)) {
+  test(`English mixed lunch groups and standalone help in ${language}`, async () => {
+    const { byId, submit } = render(lunch(2), lunch(3), language, 4);
+    await submit();
+    const body = byId('result-body');
+    const [first, other, folded] = body.children;
+    for (const [group, heading, help] of [[first, copy.first, copy.help], [other, copy.other, copy.otherHelp]]) {
+      assert.deepEqual(group.children.slice(0, 3).map(node => node.tag), ['h3', 'p', 'ul']);
+      assert.equal(group.children[0].textContent, heading);
+      assert.equal(group.children[1].textContent, help);
+      assert.equal(group.children[1].attributes.size, 0);
+      assert.equal(descendants(body, 'p').filter(node => node.textContent === help).length, 1);
+      assert.ok(!group.children[0].hasAttribute('aria-describedby'));
+    }
+    assert.equal(folded.tag, 'details');
+    assert.ok(!folded.open);
+    const cards = [first, other, folded].flatMap(group => descendants(group, 'li'));
+    assert.deepEqual(cards.map(card => descendants(card, 'p').filter(node => node.textContent === copy.uncertain).length), [0, 0, 1, 1, 1, 0]);
+    const expected = engine.compareReadingOrder(lunch(2), lunch(3), 4, 1);
+    assert.deepEqual(cards.map(card => descendants(card, 'p').filter(node => node.className === 'source-text').map(node => node.textContent)),
+      [...expected.defaultCards, ...expected.otherGradeCards].map(card => [...card.original, ...card.revised].map(span => span.text)));
+  });
+
+  test(`English empty groups in ${language}`, async () => {
+    for (const [before, after, kind] of [
+      ['Bring two napkins.', 'Bring three napkins.', 'general'],
+      ['Grade 6 students must bring two pencils.', 'Grade 6 students must bring three pencils.', 'folded'],
+      ['Bring two napkins.', 'Bring two napkins.', 'unchanged'],
+    ]) {
+      const { byId, submit } = render(before, after, language, 4);
+      await submit();
+      const body = byId('result-body');
+      if (kind === 'unchanged') {
+        assert.deepEqual(body.children.map(node => [node.tag, node.textContent]), [['p', copy.unchanged]]);
+        continue;
+      }
+      const first = body.children[0];
+      assert.deepEqual(first.children.map(node => [node.tag, node.textContent]), [
+        ['h3', copy.empty], ['p', kind === 'general' ? copy.emptyHelp : copy.foldedHelp],
+      ]);
+      assert.equal(descendants(body, 'details').length, Number(kind === 'folded'));
+      if (kind === 'general') {
+        assert.equal(body.children[1].children[1].textContent, copy.otherHelp);
+        assert.equal(descendants(body.children[1], 'li').length, 1);
+      } else {
+        assert.equal(body.children[1].tag, 'details');
+        assert.equal(descendants(body.children[1], 'li').length, 1);
+        assert.ok(!body.children[1].open);
+      }
+    }
+  });
+
+  test(`English selected-only changes have no empty other group in ${language}`, async () => {
+    const { byId, submit } = render('Grade 4 students must bring two forks.', 'Grade 4 students must bring three forks.', language, 4);
+    await submit();
+    const body = byId('result-body');
+    const [first] = body.children;
+    assert.equal(first.children[1].textContent, copy.help);
+    assert.equal(descendants(first, 'li').length, 1);
+    assert.equal(body.children.filter(node => node.className === 'change-group').length, 1);
+    assert.equal(descendants(body, 'details').length, 0);
+    assert.equal(descendants(body, 'p').filter(node => node.textContent === copy.otherHelp).length, 0);
+  });
+}
+
+test('Korean notices keep Korean-engine headings and labels with English UI', async () => {
+  const { byId, submit } = render(notice(2), notice(3), 'en');
+  await submit();
+  const [first, other] = byId('result-body').children;
+  assert.equal(first.children[0].textContent, 'Changes for your child’s grade and class (1)');
+  assert.equal(other.children[0].textContent, 'Schoolwide and other changes (2)');
+  assert.deepEqual(first.children.map(node => node.tag), ['h3', 'ul']);
+  assert.deepEqual(other.children.map(node => node.tag), ['h3', 'ul']);
+  assert.match(other.textContent, /Audience unspecified/);
+  assert.doesNotMatch(other.textContent, /Not confirmed who this is for/);
+});
+
+test('English landing intro uses mention wording and Korean intro stays intact', () => {
+  const intro = '원래 공지와 수정 공지를 붙여 넣으면, 우리 아이 학년·반 변경부터 볼 수 있습니다. 전교 공통 및 기타 변경이 이어지며, 다른 학년 변경은 펼쳐서 볼 수 있습니다.';
+  assert.equal(messages('en').t(intro), 'Paste the original and revised notices to see changes that mention your child’s grade or class first. Schoolwide and other changes follow. Expand changes for other grades to read them.');
+  assert.equal(messages('ko').t(intro), intro);
 });
