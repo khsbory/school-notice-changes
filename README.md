@@ -63,14 +63,29 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 **Problem.** When a school revises a notice, a screen-reader user may have to reread both copies to find a changed time, location, or eligibility rule. This app places changed sentences side by side and prioritizes changes that name the selected grade or class. It does not decide what a family should do or replace the official notice.
 
-**Use and accessibility.** Paste the original and revised Korean notices as plain text, select the grade and class, and choose **두 판 비교** (compare both versions). Results have headings and counts. Changes explicitly for the selected grade/class come first; clearly schoolwide changes precede unspecified or ambiguous ones in the second group. Ties retain source order. Toggle **다른 학년 변경 N개** (N changes for other grades) with Enter or Space. Its name stays the same; the browser exposes the expanded or collapsed state. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
+**Use and accessibility.** Paste original and revised notices as plain text, select the grade and class, and choose **Compare notices** (English) or **두 판 비교** (Korean). Results have headings and counts. Changes explicitly for the selected grade/class come first; clearly schoolwide changes precede unspecified or ambiguous ones in the second group. Ties retain source order. Toggle **다른 학년 변경 N개** (N changes for other grades) with Enter or Space. Its name stays the same; the browser exposes the expanded or collapsed state. Activate either source-evidence link, then use Tab to reach the return button and jump back to the invoking card. Other-grade evidence regions have distinct names. Unspecified audience and conditional changes are labeled.
 
-**Design and privacy.** Deterministic sentence alignment and bounded Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
+**Design and privacy.** Deterministic sentence alignment and bounded English and Korean audience rules run in browser memory. This static HTML, CSS, and JavaScript app does not send notices or selected classes to a server or external model. No backend, account, database, or API key is needed. A hosting provider may have its own access-log policy.
 
-**PDF import.** Each notice field has a **PDF에서 불러오기** (Import from PDF) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
+**PDF import.** Each notice field has an **Import from PDF** (PDF에서 불러오기) button. Bundled pdf.js reads the text layer locally without sending the file elsewhere. If it cannot read text, use the paste option instead; there is no OCR for scans.
 
 The public repository’s first commit and the first public AWS Amplify deployment both date to December 10, 2026 (KST), after the contest opened on December 7 (PST).
 
 **Audience limitation.** If a Korean particle does not immediately follow the grade (e.g., ‘5학년 진로 체험은 …’, “the Grade 5 career activity…”), the app may not recognize the grade and may show the sentence under schoolwide and other changes rather than hiding it. We left the proposed rule out of the submission build because it incorrectly collapsed some sentences about places or events.
 
 **Reproduction and limits.** `npm test` runs 301 Node tests. `npm run eval:dev` uses 12 legacy and 16 later synthetic development pairs with annotations; `npm run eval:sealed` checks file digests and replays the v3 and v4 supervisor scoring rules at their respective engine revisions. A separate post-hoc v3 replay using the 21b7b44 engine's legacy projection produces 0/233 misses, 569/569 recall, and 210/703 removal (29.9%); with the default tiers of 21b7b44 it produces 0/233 misses, 569/569 recall, and 104/703 removal (14.8%). Neither replaces the historical result. The safety metrics passed on both official v3 and v4 sets, not on every possible notice. Ambiguous text stays visible; irrelevant material can still appear early. The v3 post-hoc volume averages (6.75 full revision sentences, 3.03 changed sentences, 1.95 displayed cards, and 1.32 relevant changes) use different units and do not measure listening time. Headless Chromium and axe were exercised; live VoiceOver re-testing of the repair is pending. Only the synthetic development data and consumed v3/v4 evaluation material are included; private logs are excluded.
+
+
+### English app phase (draft)
+
+The interface supports English and Korean. Set `?lang=en` or `?lang=ko`, or use the language link. Without an override, Korean browser locales select Korean and other locales select English. The notice text determines the parsing rules independently of the interface. English notices support grade declarations from Kindergarten through Grade 6, numbered class declarations, inherited audience headings, and conditional sentence labels. Ambiguous audiences remain visible. The English synthetic field-trip example demonstrates grade-specific, schoolwide, and collapsed other-grade changes.
+
+The English development suite uses self-authored synthetic pairs in `fixtures/english-development.json`. Run `node --test test/english.test.js` locally. The existing Korean evaluation results remain historical. 봉인 수치 v1~v4는 한국어로 잰 것. Sealed scores v1–v4 were measured on Korean notices.
+
+| English sealed evaluation | Result |
+| --- | --- |
+| | |
+
+The English rules are bounded. A room or teacher name alone cannot establish a grade. Unrecognized or ambiguous audience wording is kept visible. Sentence boundaries and conditional language use heuristics. Mixed-language notices containing Hangul use the Korean rules.
+
+Operator browser checks use `test/browser_ui.py`, including the bilingual semantic order check, keyboard navigation, and offline axe audits. The semantic check prints JSON with the language, selected grade, result groups and order, disclosure state, source text, and condition flags.

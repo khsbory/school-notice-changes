@@ -12,7 +12,10 @@ const assets = [
   ['web/app.js', 'app.js'],
   ['web/pdf-import.js', 'pdf-import.js'],
   ['web/styles.css', 'styles.css'],
-  ['src/changed-sentences.js', 'engine.js'],
+  ['src/comparison.js', 'engine.js'],
+  ['src/changed-sentences.js', 'changed-sentences.js'],
+  ['src/english-notices.js', 'english-notices.js'],
+  ['web/i18n.js', 'i18n.js'],
 ];
 const pdfPackage = 'node_modules/pdfjs-dist/';
 const pdfAssets = [
@@ -48,12 +51,17 @@ const pdfAssets = [
   ].map((name) => [`cmaps/${name}.bcmap`, `cmaps/${name}.bcmap`]),
 ];
 assets.push(...pdfAssets.map(([source, name]) => [pdfPackage + source, 'pdfjs/' + name]));
-const examples = JSON.parse(readFileSync(join(app, 'web/examples.json'), 'utf8'));
-if (!Array.isArray(examples) || !examples.length || examples.some((pair) =>
-  !Array.isArray(pair) || pair.length !== 2 || pair.some((text) => typeof text !== 'string' || !text.trim())
-)) {
-  throw new TypeError('Expected pairs of plain notice texts');
+function loadExamples(name) {
+  const examples = JSON.parse(readFileSync(join(app, 'web/' + name + '.json'), 'utf8').replace(/^\uFEFF/, ''));
+  if (!Array.isArray(examples) || !examples.length || examples.some((pair) =>
+    !Array.isArray(pair) || pair.length !== 2 || pair.some((text) => typeof text !== 'string' || !text.trim())
+  )) {
+    throw new TypeError('Expected pairs of plain notice texts');
+  }
+  return examples;
 }
+const exampleFiles = ['examples', 'english-examples'];
+const exampleSets = exampleFiles.map(loadExamples);
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output);
@@ -62,5 +70,7 @@ for (const [source, name] of assets) {
   mkdirSync(dirname(destination), { recursive: true });
   copyFileSync(join(app, source), destination);
 }
-writeFileSync(join(output, 'examples.js'), 'export default ' + JSON.stringify(examples, null, 2) + ';\n');
-console.log('Static output: ' + [...assets.map(([, name]) => name), 'examples.js'].join(', '));
+for (const [index, name] of exampleFiles.entries()) {
+  writeFileSync(join(output, name + '.js'), 'export default ' + JSON.stringify(exampleSets[index], null, 2) + ';\n');
+}
+console.log('Static output: ' + [...assets.map(([, name]) => name), ...exampleFiles.map((name) => name + '.js')].join(', '));

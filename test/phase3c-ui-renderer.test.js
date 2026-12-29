@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import * as engine from '../src/changed-sentences.js';
+import * as engine from '../src/comparison.js';
+import { messages, chooseLanguage, localizePage } from '../web/i18n.js';
 
 // Exercise the submit and input handlers offline. Browser tests cover native
 // layout, focus, and the accessibility tree.
@@ -37,6 +38,33 @@ function descendants(element, tag) {
     ...(child.tag === tag ? [child] : []), ...descendants(child, tag),
   ]);
 }
+
+test('localization preserves the nested footer language link in both languages', () => {
+  for (const language of ['en', 'ko']) {
+    const privacy = new Element('p', '입력한 공지는 이 페이지의 브라우저 메모리에서만 비교합니다.');
+    const wrapper = new Element('p');
+    const link = new Element('a', 'English');
+    wrapper.append(link);
+    const firstOption = new Element('option', '선택');
+    firstOption.after = (option) => { firstOption.nextSibling = option; };
+    const document = {
+      documentElement: {}, title: '다시 읽지 않는 가정통신문',
+      querySelectorAll: () => [privacy, wrapper, firstOption],
+      createElement: (tag) => new Element(tag),
+      getElementById: (id) => id === 'grade' ? { options: [firstOption] } : wrapper.children[0] ?? null,
+    };
+    localizePage(document, language, 'https://example.test/?lang=' + language + '&keep=1');
+    const other = language === 'en' ? 'ko' : 'en';
+    assert.equal(wrapper.children[0], link);
+    assert.equal(link.href, 'https://example.test/?lang=' + other + '&keep=1');
+    assert.equal(link.lang, other);
+    assert.equal(link.hreflang, other);
+    assert.equal(link.textContent, other === 'ko' ? '한국어' : 'English');
+    assert.equal(privacy.textContent, messages(language).t('입력한 공지는 이 페이지의 브라우저 메모리에서만 비교합니다.'));
+    assert.equal(firstOption.nextSibling.value, '0');
+    assert.equal(firstOption.nextSibling.textContent, messages(language).kindergarten);
+  }
+});
 
 function render(original, revised) {
   const elements = new Map();
@@ -78,10 +106,13 @@ function render(original, revised) {
   byId('classNumber').valueAsNumber = 1;
   const source = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8')
     .replace("from './engine.js'", '= engine').replace("import {", 'const {')
-    .replace("import examples from './examples.js';", 'const examples = [];');
+    .replace("import examples from './examples.js';", 'const examples = [];')
+    .replace("import englishExamples from './english-examples.js';", 'const englishExamples = [];')
+    .replace("import { chooseLanguage, messages, localizePage } from './i18n.js';", '')
+    .replace('localizePage(document, language, window.location.href);', '');
   runInNewContext(source, {
-    engine,
-    window: { addEventListener() {}, scrollX: 0, scrollY: 0 },
+    engine, messages, chooseLanguage, navigator: { language: 'ko' },
+    window: { location: { search: '?lang=ko' }, addEventListener() {}, scrollX: 0, scrollY: 0 },
     document,
     requestAnimationFrame: (callback) => frames.push(callback),
   });

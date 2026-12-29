@@ -1,5 +1,11 @@
 import { compareReadingOrder, noticeInputError } from './engine.js';
 import examples from './examples.js';
+import englishExamples from './english-examples.js';
+import { chooseLanguage, messages, localizePage } from './i18n.js';
+
+const language = chooseLanguage(window.location.search, navigator.language);
+const { t, count, example, loadExample, pdfLoaded } = messages(language);
+localizePage(document, language, window.location.href);
 
 const byId = (id) => document.getElementById(id);
 const controls = {
@@ -8,7 +14,7 @@ const controls = {
   grade: byId('grade'),
   classNumber: byId('classNumber'),
 };
-const editions = { original: '원문', revised: '수정본' };
+const editions = { original: t('원문'), revised: t('수정본') };
 const status = byId('comparison-status');
 const results = byId('results');
 const resultTitle = byId('result-title');
@@ -20,7 +26,7 @@ const errorTitle = byId('error-title');
 const errorList = byId('error-list');
 const generalError = byId('general-error');
 const form = byId('comparison');
-const returnButton = element('button', '변경 카드로 돌아가기');
+const returnButton = element('button', t('변경 카드로 돌아가기'));
 returnButton.type = 'button';
 
 let evidenceReturn = null;
@@ -90,7 +96,7 @@ function setBusy(busy) {
   results.setAttribute('aria-busy', String(busy));
   if (busy) {
     results.removeAttribute('aria-labelledby');
-    results.setAttribute('aria-label', '비교 결과');
+    results.setAttribute('aria-label', t('비교 결과'));
     results.hidden = false;
   } else {
     results.removeAttribute('aria-label');
@@ -112,7 +118,7 @@ function clearError(field) {
 
 function inputError(field) {
   const control = controls[field];
-  if (field === 'grade') return /^[1-6]$/.test(control.value) ? undefined : 'invalid-grade';
+  if (field === 'grade') return /^[0-6]$/.test(control.value) ? undefined : 'invalid-grade';
   if (field === 'classNumber') {
     const value = control.valueAsNumber;
     return Number.isSafeInteger(value) && value >= 1 ? undefined : 'invalid-class';
@@ -128,10 +134,10 @@ function recheckError(field) {
 }
 
 function errorMessage(field, code) {
-  if (code === 'segment-limit') return '문장이나 구간이 너무 많거나 너무 깁니다.';
-  if (field === 'grade') return '1학년부터 6학년 중에서 선택해 주세요.';
-  if (field === 'classNumber') return '반을 입력해 주세요. 반은 1 이상의 정수입니다.';
-  return '글을 입력해 주세요. 두 판은 각각 24,000자까지 입력할 수 있습니다.';
+  if (code === 'segment-limit') return t('문장이나 구간이 너무 많거나 너무 깁니다.');
+  if (field === 'grade') return t('1학년부터 6학년 중에서 선택해 주세요.');
+  if (field === 'classNumber') return t('반을 입력해 주세요. 반은 1 이상의 정수입니다.');
+  return t('글을 입력해 주세요. 두 판은 각각 24,000자까지 입력할 수 있습니다.');
 }
 
 function showFieldError(field, code) {
@@ -170,7 +176,7 @@ function inputsChanged(fieldsChanged) {
   comparisonVersion++;
   clearResults();
   setBusy(false);
-  status.textContent = '다시 비교해 주세요';
+  status.textContent = t('다시 비교해 주세요');
 }
 
 for (const [field, control] of Object.entries(controls)) {
@@ -212,10 +218,10 @@ for (const field of ['originalText', 'revisedText']) {
       if (current !== request || control.value !== priorText) return;
       control.value = text;
       inputsChanged([field]);
-      announcement.textContent = `${pages}쪽에서 글자 ${text.length}자를 불러왔습니다`;
+      announcement.textContent = pdfLoaded(pages, text.length);
     } catch {
       if (current !== request || control.value !== priorText) return;
-      announcement.textContent = '이 PDF에서 글자를 읽지 못했습니다. 글을 복사해 붙여 넣어 주세요';
+      announcement.textContent = t('이 PDF에서 글자를 읽지 못했습니다. 글을 복사해 붙여 넣어 주세요');
       if (interaction === interactionVersion && document.activeElement === initialFocus &&
           (initialFocus === button || initialFocus === control)) goTo(control);
     } finally {
@@ -225,11 +231,11 @@ for (const field of ['originalText', 'revisedText']) {
   button.disabled = false;
 }
 
-examples.forEach(([original, revised], index) => {
-  const name = '예시 ' + (index + 1);
+(language === 'en' ? englishExamples : examples).forEach(([original, revised], index) => {
+  const name = example(index + 1);
   const button = element('button', name);
   button.type = 'button';
-  button.setAttribute('aria-label', name + ' 불러오기');
+  button.setAttribute('aria-label', loadExample(index + 1));
   button.addEventListener('click', () => {
     const values = { originalText: original, revisedText: revised };
     for (const field of Object.keys(values)) cancelPdfImport[field]();
@@ -255,7 +261,7 @@ function renderEvidence(span) {
     cursor = to;
   }
   text.append(span.text.slice(cursor));
-  const cue = changed.length ? element('span', '바뀜: ' + changed.join(', ')) : null;
+  const cue = changed.length ? element('span', t('바뀜: ') + changed.join(', ')) : null;
   return { text, cue };
 }
 
@@ -285,17 +291,20 @@ function evidenceLink(side, span, label, targets) {
 
 function sentenceCard(card, index, targets) {
   const item = element('li');
-  const heading = element('h4', '바뀐 문장 묶음 ' + (index + 1));
+  item.setAttribute('data-tier', String(card.tier));
+  item.setAttribute('data-conditional', String(card.conditional));
+  item.setAttribute('data-audience-unspecified', String(card.audienceUnspecified));
+  const heading = element('h4', t('바뀐 문장 묶음') + ' ' + (index + 1));
   heading.tabIndex = -1;
   item.append(heading);
-  if (card.conditional) item.append(element('p', '조건 있음'));
-  if (card.tier === 2 && card.audienceUnspecified) item.append(element('p', '대상이 적혀 있지 않음'));
+  if (card.conditional) item.append(element('p', t('조건 있음')));
+  if (card.tier === 2 && card.audienceUnspecified) item.append(element('p', t('대상이 적혀 있지 않음')));
   for (const [side, title] of Object.entries(editions)) {
     const edition = element('div');
     edition.className = 'card-edition';
     edition.append(element('p', title));
     const spans = card[side];
-    if (!spans.length) edition.append(element('p', '해당 판에 대응 문장 없음'));
+    if (!spans.length) edition.append(element('p', t('해당 판에 대응 문장 없음')));
     spans.forEach((span, index) => {
       const { text, cue } = renderEvidence(span);
       edition.append(text);
@@ -303,7 +312,7 @@ function sentenceCard(card, index, targets) {
         cue.className = 'speech-cue';
         edition.append(cue);
       }
-      const label = spans.length > 1 ? '근거 문장 ' + (index + 1) : '근거 문장';
+      const label = spans.length > 1 ? t('근거 문장') + ' ' + (index + 1) : t('근거 문장');
       edition.append(evidenceLink(side, span, label, targets));
     });
     item.append(edition);
@@ -316,7 +325,7 @@ function addSources(container, targets, otherGrades = false) {
   const sources = element('div');
   sources.className = 'sources';
   const sourceTitles = otherGrades
-    ? { original: '다른 학년 원래 공지', revised: '다른 학년 수정 공지' }
+    ? { original: t('다른 학년 원래 공지'), revised: t('다른 학년 수정 공지') }
     : editions;
   for (const [side, label] of Object.entries(sourceTitles)) {
     const region = element('section');
@@ -325,7 +334,7 @@ function addSources(container, targets, otherGrades = false) {
     region.setAttribute('aria-labelledby', heading.id);
     region.append(heading);
     const paragraphs = [...targets[side].values()].sort((a, b) => a.start - b.start || a.end - b.end);
-    if (!paragraphs.length) region.append(element('p', '표시할 근거 없음'));
+    if (!paragraphs.length) region.append(element('p', t('표시할 근거 없음')));
     for (const { target, cue } of paragraphs) {
       const excerpt = element('div');
       excerpt.append(target);
@@ -348,11 +357,11 @@ function addCardList(group, cards, offset, targets) {
 function addDefaultGroups(cards, targets) {
   let offset = 0;
   const groups = ['우리 아이 학년·반 변경', '전교 공통 및 기타 변경'];
-  groups.forEach((label, index) => {
+  groups.forEach((rawLabel, index) => {
     const tierCards = cards.filter((card) => card.tier === index + 1);
     const group = element('div');
     group.className = 'change-group';
-    group.append(element('h3', label + ' ' + tierCards.length + '개'));
+    group.append(element('h3', count(rawLabel, tierCards.length)));
     addCardList(group, tierCards, offset, targets);
     offset += tierCards.length;
     resultBody.append(group);
@@ -364,7 +373,7 @@ function addOtherGrades(cards, offset) {
   const details = element('details');
   details.className = 'change-group';
   const summary = element('summary');
-  const label = '다른 학년 변경 ' + cards.length + '개';
+  const label = count('다른 학년 변경', cards.length);
   summary.append(element('h3', label));
   details.append(summary);
   addCardList(details, cards, offset, targets);
@@ -381,14 +390,14 @@ function addOtherGrades(cards, offset) {
 }
 
 function showResults({ defaultCards, otherGradeCards }) {
-  resultTitle.textContent = '바뀐 문장 묶음 ' + (defaultCards.length + otherGradeCards.length) + '개';
+  resultTitle.textContent = count('바뀐 문장 묶음', defaultCards.length + otherGradeCards.length);
   const targets = { original: new Map(), revised: new Map() };
   if (defaultCards.length) {
     addDefaultGroups(defaultCards, targets);
   } else if (otherGradeCards.length) {
-    resultBody.append(element('p', '기본으로 표시할 변경이 없습니다.'));
+    resultBody.append(element('p', t('기본으로 표시할 변경이 없습니다.')));
   } else {
-    resultBody.append(element('p', '바뀐 문장을 찾지 못했습니다.'));
+    resultBody.append(element('p', t('바뀐 문장을 찾지 못했습니다.')));
   }
   if (otherGradeCards.length) addOtherGrades(otherGradeCards, defaultCards.length);
   addSources(resultBody, targets);
@@ -427,7 +436,7 @@ form.addEventListener('submit', async (event) => {
   const interaction = interactionVersion;
   clearResults();
   setBusy(true);
-  status.textContent = '비교 중';
+  status.textContent = t('비교 중');
   rememberScrollPosition();
 
   const errors = {};

@@ -12,6 +12,10 @@ frontend:
       - styles.css
       - app.js
       - engine.js
+      - changed-sentences.js
+      - english-notices.js
+      - english-examples.js
+      - i18n.js
       - examples.js
       - pdf-import.js
       - pdfjs/LICENSE

@@ -34,7 +34,7 @@ const pdfAssets = [
   'cmaps/UniKS-UTF8-V.bcmap',
 ];
 const artifacts = [
-  'app.js', 'engine.js', 'examples.js', 'index.html', 'pdf-import.js', 'styles.css',
+  'app.js', 'engine.js', 'changed-sentences.js', 'english-notices.js', 'english-examples.js', 'i18n.js', 'examples.js', 'index.html', 'pdf-import.js', 'styles.css',
   ...pdfAssets.map((asset) => 'pdfjs/' + asset.replace(/^build\//, '')),
 ].sort();
 
@@ -44,7 +44,8 @@ test('builds only the declared artifacts from a standalone app snapshot', async 
   try {
     const checkout = join(snapshot, 'app');
     const sources = [
-      'amplify.yml', 'package.json', 'scripts/build.js', 'src/changed-sentences.js',
+      'amplify.yml', 'package.json', 'scripts/build.js', 'src/changed-sentences.js', 'src/comparison.js', 'src/english-notices.js',
+      'web/i18n.js', 'web/english-examples.json',
       'web/app.js', 'web/index.html', 'web/styles.css', 'web/examples.json', 'web/pdf-import.js',
       'package-lock.json', 'node_modules/pdfjs-dist/package.json',
       ...pdfAssets.map((asset) => 'node_modules/pdfjs-dist/' + asset),
@@ -72,7 +73,7 @@ test('builds only the declared artifacts from a standalone app snapshot', async 
       [...artifacts, 'pdfjs', 'pdfjs/cmaps'].sort(),
     );
     assert.equal(readFileSync(retained, 'utf8'), 'keep');
-    assert.deepEqual(readFileSync(join(output, 'engine.js')), readFileSync(join(app, 'src/changed-sentences.js')));
+    assert.deepEqual(readFileSync(join(output, 'changed-sentences.js')), readFileSync(join(app, 'src/changed-sentences.js')));
     const engine = await import(pathToFileURL(join(output, 'engine.js')).href);
     assert.equal(typeof engine.compareChangedSentences, 'function');
     assert.equal(engine.compareNotices, undefined);

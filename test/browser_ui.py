@@ -92,7 +92,7 @@ class BrowserUI(unittest.TestCase):
         self.open_context()
 
     def open_context(self, **options):
-        self.context = self.browser.new_context(viewport={"width": 1000, "height": 600}, **options)
+        self.context = self.browser.new_context(viewport={"width": 1000, "height": 600}, **({"locale": "ko-KR"} | options))
         self.addCleanup(self.context.close)
         self.context.set_default_timeout(2000)
         self.context.route("**/*", lambda route: (
@@ -162,6 +162,86 @@ class BrowserUI(unittest.TestCase):
         self.assertEqual(node["role"]["value"], "DisclosureTriangle")
         properties = {prop["name"]: prop["value"].get("value") for prop in node["properties"]}
         self.assertIs(properties["expanded"], expanded)
+
+    def test_bilingual_semantic_order_and_keyboard(self):
+        english = json.loads((APP / "web/english-examples.json").read_text(encoding="utf-8-sig"))[0]
+        labels = {
+            "en": ("Compare notices", "3 changed sentence groups", "Return to change card",
+                   "Load example 1", "Changes for other grades (1)"),
+            "ko": ("두 판 비교", "바뀐 문장 묶음 3개", "변경 카드로 돌아가기",
+                   "예시 1 불러오기", "다른 학년 변경 1개"),
+        }
+        for language in ("en", "ko"):
+            self.page.goto(self.url + "/?lang=" + language, wait_until="networkidle")
+            expect(self.page.locator("html")).to_have_attribute("lang", language)
+            compare, title, return_name, example_name, disclosure_name = labels[language]
+            link = self.page.locator("#language-switch")
+            expect(link).to_have_attribute("lang", "ko" if language == "en" else "en")
+            example = self.page.get_by_role("button", name=example_name, exact=True)
+            example.focus()
+            self.page.keyboard.press("Space")
+            if language == "ko":
+                # English notice rules must work with Korean presentation.
+                self.page.locator("#originalText").fill(english[0])
+                self.page.locator("#revisedText").fill(english[1])
+            else:
+                expect(self.page.locator("#originalText")).to_have_value(english[0])
+                expect(self.page.locator("#revisedText")).to_have_value(english[1])
+                self.assertFalse(self.page.evaluate('''() => {
+                    const clone = document.body.cloneNode(true);
+                    clone.querySelector('#language-switch').remove();
+                    return /[가-힣]/u.test(clone.textContent) ||
+                        [...clone.querySelectorAll('[aria-label]')].some(node => /[가-힣]/u.test(node.getAttribute('aria-label')));
+                }'''))
+            for grade, first, other in ((2, "If it rains", "Return permission"), (4, "Return permission", "If it rains")):
+                self.page.locator("#grade").select_option(str(grade))
+                self.page.locator("#classNumber").fill("1")
+                self.page.get_by_role("button", name=compare, exact=True).focus()
+                self.page.keyboard.press("Space")
+                self.focused_and_visible(self.page.get_by_role("heading", name=title, exact=True))
+                summary = self.page.locator("#result-body summary")
+                expect(summary).to_have_accessible_name(disclosure_name)
+                snapshot = self.page.evaluate('''() => ({
+                    language: document.documentElement.lang,
+                    title: document.title,
+                    grade: document.querySelector('#grade').value,
+                    groups: [...document.querySelectorAll('#result-body > .change-group')].map(group => ({
+                        heading: group.querySelector('h3').textContent,
+                        collapsed: group.tagName === 'DETAILS' && !group.open,
+                        cards: [...group.querySelectorAll(':scope > ul > li')].map(card => ({
+                            tier: Number(card.dataset.tier),
+                            conditional: card.dataset.conditional === 'true',
+                            audienceUnspecified: card.dataset.audienceUnspecified === 'true',
+                            heading: card.querySelector('h4').textContent,
+                            original: [...card.querySelectorAll('.card-edition:first-of-type .source-text')].map(node => node.textContent),
+                            revised: [...card.querySelectorAll('.card-edition:last-of-type .source-text')].map(node => node.textContent),
+                            links: [...card.querySelectorAll('a')].map(node => node.textContent)
+                        }))
+                    }))
+                })''')
+                print(json.dumps(snapshot, ensure_ascii=False))
+                cards = [card for group in snapshot["groups"] for card in group["cards"]]
+                self.assertEqual([card["tier"] for card in cards], [1, 2, 3])
+                self.assertTrue(cards[0]["revised"][0].startswith(first))
+                self.assertTrue(cards[1]["revised"][0].startswith("Bring a packed lunch"))
+                self.assertTrue(cards[2]["revised"][0].startswith(other))
+                self.assertEqual([card["conditional"] for card in cards], [grade == 2, False, grade == 4])
+                self.assertTrue(snapshot["groups"][2]["collapsed"])
+                if language == "en":
+                    self.assertNotRegex(self.page.locator("#result-body").inner_text(), r"[가-힣]")
+                self.axe_snapshot(f"{language} grade {grade} collapsed")
+                source_link = self.page.locator('.change-group li a').first
+                source_link.focus()
+                self.page.keyboard.press("Enter")
+                self.page.keyboard.press("Tab")
+                expect(self.page.get_by_role("button", name=return_name)).to_be_focused()
+                self.page.keyboard.press("Enter")
+                expect(source_link).to_be_focused()
+                summary.focus()
+                self.page.keyboard.press("Space")
+                expect(self.page.locator("#result-body details")).to_have_attribute("open", "")
+                self.axe_snapshot(f"{language} grade {grade} expanded")
+        self.assertEqual(self.page_errors, [])
 
     def test_01_keyboard_skips_focus_and_scroll(self):
         self.open()
